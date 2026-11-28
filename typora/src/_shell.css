@@ -1,0 +1,91 @@
+/* Shared by every md2html Typora theme. Maps the md2html palette onto Typora's own variables and styles what Typora shows but md2html has no design
+   for (front matter, [toc], callouts, math, source mode).
+
+   Palette contract, set in each theme's generated :root block:
+     --page, --text, --strong, --muted, --accent, --accent-soft, --border, --soft-bg, --row-alt, --code-chip-bg (optional), --fence-text, --mermaid-theme
+   None of these names is used by Typora's base sheets. */
+
+:root {
+  --bg-color: var(--page);
+  --text-color: var(--text);
+  --side-bar-bg-color: var(--soft-bg);
+  --control-text-color: var(--text);
+  --control-text-hover-color: var(--strong);
+  --item-hover-bg-color: var(--row-alt);
+  --item-hover-text-color: var(--strong);
+  --active-file-bg-color: var(--row-alt);
+  --active-file-text-color: var(--strong);
+  --active-file-border-color: var(--accent);
+  --primary-color: var(--accent);
+  --window-border: 1px solid var(--border);
+  --border-color: var(--border);
+  --panel-border-color: var(--border);
+  --table-border-color: var(--border);
+  /* Translucent, so selected text keeps its own colour on light and dark pages alike. --select-text-font-color stays at Typora's "auto". */
+  --select-text-bg-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  --search-select-bg-color: var(--accent);
+  --search-select-text-color: var(--page);
+  --rawblock-edit-panel-bd: var(--soft-bg);
+  --md-char-color: var(--muted);
+  --meta-content-color: var(--muted);
+  --heading-char-color: var(--muted);
+  --blur-text-color: color-mix(in srgb, var(--text) 40%, var(--page));
+  --monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Code fences. Background, border and padding belong to the structure layer; these rules keep caret and selection readable on the fence colour.
+   Selection inside CodeMirror is !important in base-control.css, so it can only be changed through the variables. */
+.md-fences {
+  color: var(--fence-text);
+  --select-text-bg-color: color-mix(in srgb, var(--fence-text) 25%, transparent);
+}
+.md-fences .CodeMirror div.CodeMirror-cursor { border-left: 1px solid var(--fence-text); }
+.md-fences .CodeMirror-gutters { border-right: 1px solid var(--border); }
+.md-fences .CodeMirror-linenumber { color: var(--muted); }
+/* Unfocused diagrams show their picture, not a code box. */
+.md-fences-advanced:not(.md-focus) { box-shadow: none; border-radius: 0; }
+
+/* Front matter */
+#write pre.md-meta-block {
+  background: var(--soft-bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* [toc], styled like md2html's --toc box */
+.md-toc {
+  background: var(--soft-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0 0 2rem;
+  font-size: 0.95em;
+}
+.md-toc-content { margin: 1rem 0; }
+.md-toc-item, .md-toc-content:empty:before { color: var(--accent); }
+
+mark {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+sup.md-footnote {
+  background: var(--code-chip-bg, var(--soft-bg));
+  color: var(--text);
+}
+
+/* Source text Typora shows while editing an element */
+.md-inline-math script, .md-image > .md-meta, .md-comment { color: var(--muted); }
+.md-comment { opacity: 1; }
+
+/* Source mode (Ctrl+/) uses the palette, not the Pygments style. */
+#typora-source .CodeMirror-lines { max-width: 1470px; }
+.cm-s-typora-default .cm-header, .cm-s-typora-default .cm-property, .cm-s-typora-default .cm-link { color: var(--accent); }
+.cm-s-typora-default .cm-code, .cm-s-typora-default .cm-comment, .cm-s-typora-default .cm-string { color: var(--strong); }
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number, .cm-s-typora-default .cm-tag { color: var(--accent-soft); }
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor { border-left: 3px solid var(--accent); }
+.cm-s-typora-default .CodeMirror-activeline-background { background: var(--row-alt); }

@@ -1,0 +1,151 @@
+"""Tests for the Typora theme generator in typora/typora_themes.py."""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+from md2html.highlight import _TEMPLATE_PYGMENTS
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def gen():
+    # typora/ is a repo tool, not part of the package, so it is loaded by path.
+    path = ROOT / "typora" / "typora_themes.py"
+    spec = importlib.util.spec_from_file_location("typora_themes", path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["typora_themes"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_github_template_yields_two_palettes(gen) -> None:
+    from md2html.converter import _load_resource
+
+    light, dark = gen.extract(_load_resource("github.css"))
+    assert gen.resolve(light["--page"], light) == "#ffffff"
+    assert gen.resolve(dark["--page"], dark) == "#0d1117"
+    assert dark["--gh-accent"] == "#2f81f7"
+
+
+def test_palette_template_has_no_dark_block(gen) -> None:
+    from md2html.converter import _load_resource
+
+    light, dark = gen.extract(_load_resource("basic-dark.css"))
+    assert dark is None
+    assert light["--page"] == "#0d1117"
+    assert light["--code-chip-bg"] == "rgba(110, 118, 129, 0.4)"
+
+
+def test_theme_names(gen) -> None:
+    names = set(gen.themes())
+    assert {"github-light", "github-dark", "basic-dark", "polished"} <= names
+    assert "github" not in names
+    assert len(names) == 13
+
+
+@pytest.mark.parametrize(
+    ("colour", "dark"),
+    [("#2e3440", True), ("#0d1117", True), ("#fff", False), ("#fdf6e3", False)],
+)
+def test_is_dark(gen, colour: str, dark: bool) -> None:
+    assert gen.is_dark(colour) is dark
+
+
+def test_is_dark_rejects_what_it_cannot_judge(gen) -> None:
+    with pytest.raises(ValueError):
+        gen.is_dark("var(--x)")
+
+
+_STYLES = sorted(
+    {s for v in _TEMPLATE_PYGMENTS.values() for s in (v if isinstance(v, tuple) else [v])}
+)
+
+
+@pytest.mark.parametrize("style", _STYLES)
+def test_codemirror_css_has_one_rule_per_class(gen, style: str) -> None:
+    css = gen.codemirror_css(style)
+    rules = [line for line in css.splitlines() if line.startswith(".cm-s-inner")]
+    assert len(rules) == len(gen._CM_MAP)
+    assert "None" not in css
+
+
+def test_inverted_token_keeps_its_box_colour(gen) -> None:
+    # gruvbox draws Generic.Deleted as page-coloured text on a red box.
+    css = gen.codemirror_css("gruvbox-dark")
+    negative = next(line for line in css.splitlines() if ".cm-negative" in line)
+    assert "#282828" not in negative
+
+
+@pytest.fixture(scope="module")
+def built(gen):
+    return gen.build_all()[0]
+
+
+def test_committed_themes_match_the_generator(gen, built) -> None:
+    regenerate = "run: uv run python typora/typora_themes.py"
+    on_disk = {p.name: p.read_text(encoding="utf-8") for p in gen.OUT.glob("*.css")}
+    assert set(on_disk) == set(built), regenerate
+    for name, css in built.items():
+        assert on_disk[name] == css, f"{name} is stale; {regenerate}"
+
+
+def test_palette_template_with_extra_rules_needs_a_port(gen) -> None:
+    from md2html.converter import _load_resource
+
+    assert gen._extra_rules(_load_resource("midnight.css"))
+    assert not gen._extra_rules(_load_resource("nord.css"))
+
+
+_PORTED_FROM_RE = re.compile(r"/\*! @ported-from (\S+) ([0-9a-f]{12}) \*/")
+
+
+def test_hand_ports_match_their_templates(gen) -> None:
+    import hashlib
+
+    from md2html.converter import _load_resource
+
+    for path in sorted(gen.SRC.glob("*.css")):
+        headers = _PORTED_FROM_RE.findall(path.read_text(encoding="utf-8"))
+        if path.name not in ("_shell.css", "_dark.css"):
+            assert headers, f"typora/src/{path.name} has no @ported-from header"
+        for template, digest in headers:
+            actual = hashlib.sha256(_load_resource(template).encode("utf-8")).hexdigest()
+            assert actual[:12] == digest, (
+                f"templates/{template} changed: re-port typora/src/{path.name}, "
+                f"then set its @ported-from hash to {actual[:12]}"
+            )
+
+
+_FORBIDDEN = (
+    "main.md2html",
+    # These outrank Typora's own CodeMirror and image rules (see typora/src/_basic.css).
+    "#write pre ",
+    "#write pre{",
+    "#write pre.md-fences",
+    "#write img",
+)
+
+
+def test_generated_css_hygiene(built) -> None:
+    assert built, "no theme was built"
+    for name, css in built.items():
+        stripped = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+        assert stripped.count("{") == stripped.count("}"), name
+        for bad in _FORBIDDEN:
+            assert bad not in stripped, f"{name} contains {bad!r}"
+        assert "\u2014" not in css and "\u2013" not in css, name
+        assert all(len(line) <= 160 for line in css.splitlines()), name
+
+
+def test_dark_themes_switch_mermaid(gen, built) -> None:
+    for file_name, css in built.items():
+        page = re.search(r"--page: ([^;]+);", css).group(1)
+        expected = "dark" if gen.is_dark(page) else "default"
+        assert f"--mermaid-theme: {expected};" in css, file_name

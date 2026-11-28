@@ -1,0 +1,79 @@
+/* Appended to dark themes only. Typora's base sheets hard-code light colours on these surfaces instead of using the variables, so a dark page would
+   otherwise show white panels, black text or invisible scrollbars. The selector list follows the bundled Night theme (resources/style/themes/night.css);
+   the colours come from the palette. */
+
+html, body, button, input, select, textarea, div.code-tooltip-content { color: var(--text); }
+div.code-tooltip, .md-hover-tip .md-arrow:after, .md-table-resize-popover, #ty-tooltip { background: var(--soft-bg); color: var(--text); }
+
+/* Window chrome and footer */
+#top-titlebar, #top-titlebar * { color: var(--text); }
+.typora-sourceview-on #toggle-sourceview-btn, #footer-word-count:hover, .ty-show-word-count #footer-word-count, #toggle-sourceview-btn:hover {
+  background: var(--row-alt);
+  color: var(--strong);
+}
+footer.ty-footer { border-color: var(--border); }
+.btn, .btn .btn-default { background: transparent; color: var(--text); }
+.btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active, .open > .dropdown-toggle.btn-default {
+  color: var(--strong);
+  background-color: var(--row-alt);
+  border-color: var(--border);
+}
+.btn-primary { color: #fff; }
+.mouse-hover .toolbar-icon.btn:hover, #w-full.mouse-hover, #w-pin.mouse-hover { background-color: inherit; }
+
+/* Menus, popups and dialogs */
+.context-menu, #spell-check-panel, #footer-word-count-info, #toc-dropmenu, #sidebar-files-menu, .ty-editor-toolbar, .ty-table-edit {
+  background-color: var(--soft-bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+.context-menu.dropdown-menu .divider, .dropdown-menu .divider, #toc-dropmenu .divider { background-color: var(--border); opacity: 1; }
+.modal-content { background: var(--page); border: 1px solid var(--border); }
+.modal-content input, .modal-content .input-group-addon, .form-inline .input-group .input-group-addon {
+  background-color: var(--soft-bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+.modal-backdrop { background-color: #000; }
+.modal-header, .modal-footer { border-color: var(--border); }
+#md-searchpanel input { color: var(--text); }
+.md-search-hit, .md-search-hit * { color: var(--strong); }
+
+/* File menu (megamenu) */
+.megamenu-content, .megamenu-opened header, .megamenu-menu-section { background: var(--page); }
+.megamenu-menu-panel h1, .megamenu-menu-panel h2, .long-btn { color: inherit; }
+.megamenu-menu-panel input[type="text"] { background: inherit; border: 0; border-bottom: 1px solid var(--border); color: var(--text); }
+#recent-file-panel-action-btn, .megamenu-menu-panel .btn { background: inherit; border: 1px solid var(--border); }
+#recent-file-panel tbody tr:nth-child(2n-1) { background-color: transparent !important; }
+
+/* Sidebar */
+.sidebar-bottom-btn, #file-info-content { color: var(--text); }
+#file-info-file-path .file-info-field-value:hover { background-color: var(--row-alt); color: var(--strong); }
+
+/* Preferences */
+.ty-preferences .btn-default { background: transparent; }
+.ty-preferences .btn-default:hover { background: var(--row-alt); }
+.ty-preferences select { border: 1px solid var(--border); background: var(--soft-bg); color: var(--text); }
+.ty-preferences .nav-group-item.active, .export-item.active, .export-items-list-control, .export-detail { background: var(--item-hover-bg-color); }
+.ty-preferences input[type="search"] { border-color: var(--border); background: var(--soft-bg); color: var(--text); }
+
+/* Scrollbars */
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 30%, transparent); }
+::-webkit-scrollbar-thumb:active { background: color-mix(in srgb, var(--text) 50%, transparent); }
+#typora-sidebar:hover div.sidebar-content-content::-webkit-scrollbar-thumb:horizontal { background: color-mix(in srgb, var(--text) 30%, transparent); }
+
+/* Content colours that base.css fixes for a light page */
+.md-mathjax-midline { background-color: var(--border); border-bottom: none; }
+.md-diagram-panel-error { color: var(--strong); }
+
+/* Callouts: GitHub's dark-mode alert colours replace the light ones from base.css. */
+.md-alert.md-alert-note { border-left-color: #4493f8; }
+.md-alert.md-alert-tip { border-left-color: #3fb950; }
+.md-alert.md-alert-important { border-left-color: #ab7df8; }
+.md-alert.md-alert-warning { border-left-color: #d29922; }
+.md-alert.md-alert-caution { border-left-color: #f85149; }
+.md-alert-text-note { color: #4493f8; }
+.md-alert-text-tip { color: #3fb950; }
+.md-alert-text-important { color: #ab7df8; }
+.md-alert-text-warning { color: #d29922; }
+.md-alert-text-caution { color: #f85149; }
