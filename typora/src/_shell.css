@@ -32,6 +32,8 @@
   --heading-char-color: var(--muted);
   --blur-text-color: color-mix(in srgb, var(--text) 40%, var(--page));
   --monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  /* Column width as a share of the window (user, 2026-11-29); md2html's HTML output keeps its fixed 1470px column. */
+  --write-max-width: 90%;
 }
 
 /* Code fences. Background, border and padding belong to the structure layer; these rules keep caret and selection readable on the fence colour.
@@ -86,7 +88,7 @@ sup.md-footnote {
 .md-comment { opacity: 1; }
 
 /* Source mode (Ctrl+/) uses the palette, not the Pygments style. */
-#typora-source .CodeMirror-lines { max-width: 1470px; }
+#typora-source .CodeMirror-lines { max-width: var(--write-max-width); }
 .cm-s-typora-default .cm-header, .cm-s-typora-default .cm-property, .cm-s-typora-default .cm-link { color: var(--accent); }
 .cm-s-typora-default .cm-code, .cm-s-typora-default .cm-comment, .cm-s-typora-default .cm-string { color: var(--strong); }
 .cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number, .cm-s-typora-default .cm-tag { color: var(--accent-soft); }

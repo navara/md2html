@@ -2,8 +2,9 @@
 /* Typora port of templates/_basic.css, shared by every palette theme that extends it. Selectors map md2html's markup onto Typora's editor DOM:
    main.md2html becomes #write, pre and .highlight become .md-fences, tables sit in figure.md-table-fig, images in span.md-image.
    Not ported: .header-anchor and nav.md2html-toc (no Typora counterpart; [toc] is styled in _shell.css).
-   Differences: Typora wraps every list item in a paragraph and does not mark loose lists, so all lists get md2html's tight spacing; images keep
-   Typora's own placement (centred when alone in a paragraph); task-list checkboxes keep Typora's absolute position in the list indent.
+   Differences: the column is a share of the window instead of md2html's fixed 1470px; Typora wraps every list item in a paragraph and does not
+   mark loose lists, so all lists get md2html's tight spacing; images keep Typora's own placement (centred when alone in a paragraph); task-list
+   checkboxes keep Typora's absolute position in the list indent.
    Never use #write pre or #write img: they outrank Typora's own CodeMirror and image rules. */
 
 html { font-size: 16px; }
@@ -13,9 +14,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* 1470px of text plus Typora's 30px side padding under box-sizing: border-box */
+/* Width from _shell.css; the 30px side padding sits inside it under box-sizing: border-box */
 #write {
-  max-width: 1530px;
+  max-width: var(--write-max-width);
   padding-left: 30px;
   padding-right: 30px;
   padding-top: 2.5rem;
