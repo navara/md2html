@@ -2,6 +2,9 @@
    otherwise show white panels, black text or invisible scrollbars. The selector list follows the bundled Night theme (resources/style/themes/night.css);
    the colours come from the palette. */
 
+/* Native checkboxes, inputs and selects in their dark style */
+:root { color-scheme: dark; }
+
 html, body, button, input, select, textarea, div.code-tooltip-content { color: var(--text); }
 div.code-tooltip, .md-hover-tip .md-arrow:after, .md-table-resize-popover, #ty-tooltip { background: var(--soft-bg); color: var(--text); }
 
@@ -47,7 +50,10 @@ footer.ty-footer { border-color: var(--border); }
 #recent-file-panel tbody tr:nth-child(2n-1) { background-color: transparent !important; }
 
 /* Sidebar */
-.sidebar-bottom-btn, #file-info-content { color: var(--text); }
+.sidebar-bottom-btn, .sidebar-bottom-btn:last-child { background: var(--soft-bg); color: var(--text); }
+.sidebar-bottom-btn:hover { background: var(--row-alt); }
+.sidebar-bottom-btn:not(:last-child) { border-bottom-color: var(--border); }
+#file-info-content { color: var(--text); }
 #file-info-file-path .file-info-field-value:hover { background-color: var(--row-alt); color: var(--strong); }
 
 /* Preferences */

@@ -202,7 +202,9 @@ def codemirror_css(style_name: str) -> str:
                 decl.append("font-weight: bold")
             if d["italic"]:
                 decl.append("font-style: italic")
-        sel = ", ".join(f".cm-s-inner .cm-{c.strip()}" for c in classes.split(","))
+        # codemirror.css styles some classes on the editor element itself as well.
+        names = [c.strip() for c in classes.split(",")]
+        sel = ", ".join(f".cm-s-inner .cm-{c}, .cm-s-inner.cm-{c}" for c in names)
         rules.append(f"{sel} {{ {'; '.join(decl)}; }}")
     return "\n".join(rules) + "\n"
 
@@ -214,10 +216,16 @@ def _extra_rules(template_css: str) -> str:
 
 
 def _src(name: str, template: str) -> str:
+    """A per-template port; a missing one skips the theme until it is written."""
     path = SRC / name
     if not path.is_file():
         raise MissingPort(f"template {template}.css needs typora/src/{name}")
     return path.read_text(encoding="utf-8")
+
+
+def _shared(name: str) -> str:
+    """A layer every theme needs; a missing one is an error, never a skip."""
+    return (SRC / name).read_text(encoding="utf-8")
 
 
 def build_theme(name: str) -> str:
@@ -235,7 +243,7 @@ def build_theme(name: str) -> str:
     dark_theme = is_dark(page)
 
     parent = extends_parent(text)
-    layers = [_src("_shell.css", template)]
+    layers = [_shared("_shell.css")]
     if parent:
         layers.append(_src(parent, template))
         if _extra_rules(text):
@@ -243,7 +251,7 @@ def build_theme(name: str) -> str:
     else:
         layers.append(_src(_SHARED_PORT.get(template, f"{template}.css"), template))
     if dark_theme:
-        layers.append(_src("_dark.css", template))
+        layers.append(_shared("_dark.css"))
     layers.append(codemirror_css(style))
 
     root = {**palette, "--page": page, "--fence-text": fence_text(style)}

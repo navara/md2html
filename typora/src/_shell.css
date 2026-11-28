@@ -2,8 +2,9 @@
    for (front matter, [toc], callouts, math, source mode).
 
    Palette contract, set in each theme's generated :root block:
-     --page, --text, --strong, --muted, --accent, --accent-soft, --border, --soft-bg, --row-alt, --code-chip-bg (optional), --fence-text, --mermaid-theme
-   None of these names is used by Typora's base sheets. */
+     --page, --text, --strong, --muted, --accent, --accent-soft, --border, --soft-bg, --row-alt, --code-chip-bg (optional), --fence-text
+   plus the mermaid theme variable. None of these names is used by Typora's base sheets. The mermaid variable is named only in the generated block,
+   because Typora's export reads the last occurrence of that name in the file. */
 
 :root {
   --bg-color: var(--page);
@@ -39,6 +40,8 @@
   color: var(--fence-text);
   --select-text-bg-color: color-mix(in srgb, var(--fence-text) 25%, transparent);
 }
+/* The caret of every CodeMirror editor (HTML and math blocks too); fences use their own text colour. */
+.CodeMirror div.CodeMirror-cursor { border-left: 1px solid var(--text); }
 .md-fences .CodeMirror div.CodeMirror-cursor { border-left: 1px solid var(--fence-text); }
 .md-fences .CodeMirror-gutters { border-right: 1px solid var(--border); }
 .md-fences .CodeMirror-linenumber { color: var(--muted); }

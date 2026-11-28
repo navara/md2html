@@ -123,29 +123,49 @@ def test_hand_ports_match_their_templates(gen) -> None:
             )
 
 
-_FORBIDDEN = (
-    "main.md2html",
-    # These outrank Typora's own CodeMirror and image rules (see typora/src/_basic.css).
-    "#write pre ",
-    "#write pre{",
-    "#write pre.md-fences",
-    "#write img",
-)
+# Theme -> dark page? Pinned by hand: a theme that silently stops building (a missing
+# layer, a template change) fails here instead of vanishing from typora/themes/.
+_EXPECTED = {
+    "basic-light": False,
+    "basic-dark": True,
+    "solarized-light": False,
+    "solarized-dark": True,
+    "dracula": True,
+    "nord": True,
+    "gruvbox-dark": True,
+}
+
+
+def test_expected_themes_are_built(built) -> None:
+    assert set(built) == {f"md2html-{name}.css" for name in _EXPECTED}
+
+
+def test_dark_layer_and_mermaid_theme(built) -> None:
+    dark_marker = "/* Native checkboxes, inputs and selects in their dark style */"
+    for name, dark in _EXPECTED.items():
+        css = built[f"md2html-{name}.css"]
+        assert (dark_marker in css) is dark, name
+        # Typora's export (frame.js, mermaidSvgForExportTheme) reads the value after the
+        # last occurrence of the variable name and falls back to "default".
+        tail = css[css.rindex("--mermaid-theme") :]
+        value = re.match(r"--mermaid-theme\s*:\s*([^\s;]+)", tail)
+        assert value and value.group(1) == ("dark" if dark else "default"), name
+
+
+# These outrank Typora's own CodeMirror and image rules (see typora/src/_basic.css).
+_FORBIDDEN_RE = re.compile(r"main\.md2html|#write\s+(?:pre(?!\.md-meta-block)|img)\b")
+# Defined by Typora's base sheets rather than by the theme.
+_TYPORA_VARS = {"--drag-placeholder-color"}
 
 
 def test_generated_css_hygiene(built) -> None:
-    assert built, "no theme was built"
     for name, css in built.items():
         stripped = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
         assert stripped.count("{") == stripped.count("}"), name
-        for bad in _FORBIDDEN:
-            assert bad not in stripped, f"{name} contains {bad!r}"
+        bad = _FORBIDDEN_RE.search(stripped)
+        assert not bad, f"{name} contains {bad.group(0)!r}"
+        defined = set(re.findall(r"(--[\w-]+)\s*:", stripped)) | _TYPORA_VARS
+        used = set(re.findall(r"var\((--[\w-]+)\)", stripped))
+        assert used <= defined, f"{name} uses undefined {sorted(used - defined)}"
         assert "\u2014" not in css and "\u2013" not in css, name
         assert all(len(line) <= 160 for line in css.splitlines()), name
-
-
-def test_dark_themes_switch_mermaid(gen, built) -> None:
-    for file_name, css in built.items():
-        page = re.search(r"--page: ([^;]+);", css).group(1)
-        expected = "dark" if gen.is_dark(page) else "default"
-        assert f"--mermaid-theme: {expected};" in css, file_name
