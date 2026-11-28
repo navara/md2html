@@ -1,0 +1,115 @@
+/*! @ported-from _basic.css e6980e48dbe8 */
+/* Typora port of templates/_basic.css, shared by every palette theme that extends it. Selectors map md2html's markup onto Typora's editor DOM:
+   main.md2html becomes #write, pre and .highlight become .md-fences, tables sit in figure.md-table-fig, images in span.md-image.
+   Not ported: .header-anchor and nav.md2html-toc (no Typora counterpart; [toc] is styled in _shell.css).
+   Never use #write pre or #write img: they outrank Typora's own CodeMirror and image rules. */
+
+html { font-size: 16px; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 1470px of text plus Typora's 30px side padding under box-sizing: border-box */
+#write {
+  max-width: 1530px;
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-top: 2.5rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+  margin: 2rem 0 0.85rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--strong);
+}
+#write h1 { font-size: 2rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+#write > h1:first-child { margin-top: 0; }
+#write h2 { font-size: 1.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+#write h3 { font-size: 1.25rem; }
+#write h4 { font-size: 1.05rem; }
+#write h5 { font-size: 0.95rem; }
+#write h6 { font-size: 0.9rem; color: var(--muted); }
+
+#write > p { margin: 0 0 1rem; }
+
+#write a { color: var(--accent); text-decoration: none; }
+#write a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+#write strong { font-weight: 600; color: var(--strong); }
+#write em { font-style: italic; }
+#write del { color: var(--muted); }
+
+#write hr {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+  margin: 2rem 0;
+}
+
+#write ul, #write ol { padding-left: 1.5rem; margin: 0 0 1rem; }
+#write li { margin: 0.2rem 0; }
+#write li > ul, #write li > ol { margin: 0.2rem 0; }
+.md-task-list-item > input { accent-color: var(--accent); }
+
+#write blockquote {
+  margin: 1rem 0;
+  padding: 0.25rem 1rem;
+  border-left: 3px solid var(--accent-soft);
+  background: var(--soft-bg);
+  color: var(--muted);
+  border-radius: 0 4px 4px 0;
+}
+#write blockquote > :last-child { margin-bottom: 0; }
+
+#write :not(pre) > code, #write kbd, #write samp { font-size: 0.92em; }
+#write :not(pre) > code {
+  background: var(--code-chip-bg, var(--soft-bg));
+  color: var(--strong);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+.md-fences {
+  background: var(--soft-bg);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  margin: 1rem 0;
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+#write figure { margin: 1rem 0; }
+#write table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+#write .md-table th, #write .md-table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+}
+#write .md-table th { background: var(--soft-bg); font-weight: 600; color: var(--strong); }
+#write .md-table tbody tr:nth-child(even) td { background: var(--row-alt); }
+
+.md-image img { max-width: 100%; height: auto; border-radius: 4px; }
+
+#write dl { margin: 1rem 0; }
+#write dt { font-weight: 600; margin-top: 0.5rem; color: var(--strong); }
+#write dd { margin: 0 0 0.5rem 1.5rem; color: var(--muted); }
+
+#write sup { font-size: 0.75em; }
+/* Typora has one block per footnote definition and no container, so the rule goes on the first one only. */
+#write .footnotes { font-size: 0.9em; color: var(--muted); opacity: 1; }
+#write :not(.footnotes) + .footnotes { border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1rem; }
+
+#write kbd {
+  background: var(--soft-bg);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--strong);
+  box-shadow: none;
+}
