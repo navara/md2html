@@ -1,0 +1,157 @@
+/*! @ported-from github.css 053380d4232b */
+/* Typora port of templates/github.css, shared by github-light and github-dark: the generated :root block carries the light or the dark --gh-* values.
+   Selectors map md2html's markup onto Typora's editor DOM as in _basic.css: main.md2html becomes #write, pre and .highlight become .md-fences, tables
+   sit in figure.md-table-fig, images in span.md-image.
+   Not ported: .header-anchor and nav.md2html-toc (no Typora counterpart; [toc] is styled in _shell.css); the column's outer margin and bottom
+   padding (Typora's own); body margin; pre overflow (CodeMirror scrolls the fence); .footnotes ol (Typora has one block per footnote definition and
+   no list). kbd keeps base.css's 0.1em side margin.
+   Differences: the column is a share of the window instead of md2html's fixed 1470px; the font is set on body, not on the column; Typora wraps every
+   list item in a paragraph, so paragraphs inside list items get no margin; task-list checkboxes keep Typora's absolute position in the list indent
+   instead of md2html's pulled-in list item; fence text uses --fence-text (the Pygments style's text colour) instead of --gh-text; the table stays
+   display: table (see the table rules).
+   Never use #write pre or #write img: they outrank Typora's own CodeMirror and image rules. */
+
+/* Palette contract for _shell.css and _dark.css, as aliases of the template's own names. The template has a single accent, so --accent-soft takes
+   --gh-muted: _shell.css uses it only for numbers, atoms and tags in source mode, where it must stay readable (--gh-border would be too faint). */
+:root {
+  --text: var(--gh-text);
+  --strong: var(--gh-strong);
+  --muted: var(--gh-muted);
+  --accent: var(--gh-accent);
+  --accent-soft: var(--gh-muted);
+  --border: var(--gh-border);
+  --soft-bg: var(--gh-soft-bg);
+  /* Interface hover and active backgrounds sit on --soft-bg, and --gh-row-alt has the same value, so they take the muted border colour instead.
+     The table stripes use --gh-row-alt directly. */
+  --row-alt: var(--gh-border-muted);
+  --code-chip-bg: var(--gh-code-bg);
+}
+
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Width from _shell.css; the 30px side padding sits inside it under box-sizing: border-box */
+#write {
+  max-width: var(--write-max-width);
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-top: 2rem;
+  color: var(--gh-text);
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gh-strong);
+}
+#write h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--gh-border-muted); margin-top: 0; }
+#write h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--gh-border-muted); }
+#write h3 { font-size: 1.25em; }
+#write h4 { font-size: 1em; }
+#write h5 { font-size: 0.875em; }
+#write h6 { font-size: 0.85em; color: var(--gh-muted); }
+
+#write p { margin: 0 0 16px; }
+/* Typora's [toc] list is a paragraph; keep the spacing _shell.css gives it inside its box. */
+#write .md-toc-content { margin: 1rem 0; }
+
+#write a { color: var(--gh-accent); text-decoration: none; }
+#write a:hover { text-decoration: underline; }
+
+#write strong { font-weight: 600; }
+#write em { font-style: italic; }
+#write del { color: var(--gh-muted); }
+
+#write hr {
+  height: 0.25em;
+  padding: 0;
+  margin: 24px 0;
+  background-color: var(--gh-border-muted);
+  border: 0;
+}
+
+#write ul, #write ol { padding-left: 2em; margin: 0 0 16px; }
+#write li { margin: 0.25em 0; }
+#write li > ul, #write li > ol { margin: 0; }
+#write li > p { margin: 0; }
+
+#write blockquote {
+  margin: 0 0 16px;
+  padding: 0 1em;
+  color: var(--gh-blockquote-text);
+  border-left: 0.25em solid var(--gh-border);
+}
+#write blockquote > :last-child { margin-bottom: 0; }
+/* Typora's callouts are div.md-alert, not blockquotes; without this their last paragraph adds 16px under base.css's own margin. */
+#write .md-alert > :last-child { margin-bottom: 0; }
+
+/* The 85% size goes on the chip and the fence only; a bare #write code would shrink it again inside fences. */
+#write :not(pre) > code, #write kbd, #write samp, .md-fences {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 85%;
+}
+#write :not(pre) > code {
+  background-color: var(--gh-code-bg);
+  padding: 0.2em 0.4em;
+  margin: 0;
+  border-radius: 6px;
+  white-space: break-spaces;
+}
+.md-fences {
+  padding: 16px;
+  line-height: 1.45;
+  background-color: var(--gh-soft-bg);
+  border-radius: 6px;
+  margin: 0 0 16px;
+}
+
+/* md2html makes the table display: block with width: max-content so it scrolls on its own. Typora already wraps it in a figure with
+   overflow-x: auto (base.css) and positions its table toolbar (.ty-table-edit) against that figure, so the table keeps display: table and only takes
+   the content width; a table wider than the column scrolls in the figure, as in md2html. */
+#write figure { margin: 0 0 16px; }
+#write table.md-table { width: max-content; border-collapse: collapse; font-variant: tabular-nums; }
+#write .md-table th, #write .md-table td {
+  padding: 6px 13px;
+  border: 1px solid var(--gh-border);
+}
+#write .md-table th { font-weight: 600; background: var(--gh-soft-bg); }
+#write .md-table tbody tr:nth-child(even) td { background-color: var(--gh-row-alt); }
+/* The cell rules above outrank Typora's drag placeholder (base-control.css .typora-on-moving); restore it while a row or column is dragged. */
+#write .md-table .typora-on-moving, #write .md-table .typora-on-moving td, #write .md-table .typora-on-moving th {
+  color: transparent !important;
+  background-color: var(--drag-placeholder-color) !important;
+}
+
+.md-image img { max-width: 100%; height: auto; background: var(--gh-bg); border-radius: 6px; }
+
+#write dl { margin: 1em 0; padding: 0; }
+#write dt { font-weight: 600; margin-top: 1em; padding: 0; }
+#write dd { margin: 0 0 1em 0; padding: 0 1em; }
+
+#write sup { font-size: 75%; }
+/* Typora has one block per footnote definition and no container, so the separator goes on the first one only. Link reference definitions
+   share the .footnotes class (frame.js), hence .md-def-footnote. */
+#write .md-def-footnote { font-size: 0.9em; color: var(--gh-muted); opacity: 1; }
+#write :not(.md-def-footnote) + .md-def-footnote { border-top: 1px solid var(--gh-border-muted); margin-top: 2rem; padding-top: 1rem; }
+
+/* base.css gives kbd a white inset ring and its own padding; the template's values replace them. */
+#write kbd {
+  display: inline-block;
+  padding: 3px 5px;
+  font-size: 0.75em;
+  line-height: 10px;
+  color: var(--gh-strong);
+  vertical-align: middle;
+  background-color: var(--gh-soft-bg);
+  border: 1px solid var(--gh-border);
+  border-radius: 6px;
+  box-shadow: inset 0 -1px 0 var(--gh-border);
+}

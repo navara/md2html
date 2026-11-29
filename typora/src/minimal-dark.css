@@ -1,0 +1,26 @@
+/*! @ported-from minimal-dark.css d1335457f94f */
+/* Palette for the minimal-dark theme, taken from the literals in templates/minimal-dark.css. The structure is in _minimal.css, which follows this
+   file; the generated block supplies --page and --fence-text.
+   Minimal has no accent colour: links take the text colour. _shell.css still needs --accent for selection, mark, [toc] items, search hits and
+   source-mode headers, so it is the template's link underline grey #888: 5.2:1 on the page and 4.8:1 on --soft-bg for the [toc] text read most
+   often, page-coloured search-hit text on it at 5.2:1, and the theme stays monochrome. White text on primary buttons (_dark.css) only reaches 3.5:1,
+   accepted because those buttons are rare and large. --row-alt only serves interface hovers here; the tables have no stripes. */
+:root {
+  --text: #e8e8e8;
+  --strong: #f5f5f5;
+  --muted: #aaa;
+  --accent: #888;
+  --accent-soft: #999;
+  --border: #303030;
+  --soft-bg: #1c1c1c;
+  --row-alt: #2a2a2a;
+  --code-chip-bg: #2a2a2a;
+  /* Where the light template inherits the colour and the dark one sets its own */
+  --bold-text: #ffffff;
+  --code-chip-text: #f0f0f0;
+  --link-line: #888;
+  --link-line-hover: #e8e8e8;
+  --del-text: #777;
+  --quote-border: #444;
+  --task-accent: #888;
+}

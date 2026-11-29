@@ -141,6 +141,30 @@ md2html doc.md --width 60rem       # any CSS length unit works
 
 Plain numbers are interpreted as `ch` (character widths). Anything else is passed through after a sanity check.
 
+## Typora themes
+
+Every template is also available as a theme for the [Typora](https://typora.io) editor, so a document looks the same while you write it as after
+conversion. The themes are generated into `typora/themes/` as `md2html-<template>.css`; `github` becomes two themes, `md2html-github-light` and
+`md2html-github-dark`, which you can pair with Preferences > Appearance > "Use separate theme in dark mode".
+
+To install them, start Typora once, open Preferences > Appearance > Open Theme Folder, and copy the files there, or run from a clone of this repository:
+
+```bash
+uv run python typora/typora_themes.py --install "<the theme folder>"   # on Windows usually %APPDATA%\Typora\themes
+```
+
+Restart Typora and pick a theme from the Themes menu. Differences from the HTML output:
+
+- The text column takes 90% of the window instead of a fixed `1470px`.
+- Typora does not distinguish tight and loose lists, so all lists use the tight spacing.
+- Code colours come from the same Pygments style, translated to Typora's CodeMirror highlighter, which splits code into coarser categories; colours are
+  close, not identical. Low contrast that a Pygments style already has (for example `nord` comments) is kept.
+- Typora's own interface (sidebar, menus, dialogs) follows each theme's palette; elements md2html has no design for (callouts, math, diagrams, front
+  matter, `[toc]`, highlights) get one derived from the palette.
+
+The `typora/` folder is a repository tool: it is not part of the package or the release executable. After changing a template, regenerate with
+`uv run python typora/typora_themes.py`; the tests fail while the committed themes or the hand-written ports in `typora/src/` are out of date.
+
 ## Programmatic use
 
 ```python

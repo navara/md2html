@@ -1,0 +1,217 @@
+/*! @ported-from polished.css d1b8c9362935 */
+/* Typora port of templates/polished.css, the standalone serif template with a light page and a dark code fence. Selectors map md2html's markup onto
+   Typora's editor DOM as in _basic.css: main.md2html becomes #write, pre and .highlight become .md-fences, tables sit in figure.md-table-fig, images
+   in span.md-image.
+   Not ported: .header-anchor and nav.md2html-toc (no Typora counterpart; [toc] is styled in _shell.css); pre overflow (CodeMirror scrolls the
+   fence); .footnotes ol (Typora has one block per footnote definition and no list); p + p (a no-op).
+   Differences: the column is a share of the window instead of md2html's fixed 1470px; html stays at 16px so Typora's interface is not scaled, and the
+   template's 18px serif body sits on #write; the h1 and h2 bars are background gradients instead of ::after and ::before, because base-control.css
+   gives every empty heading an ::after with a zero-width space (and outranks a plain #write h1::after) so the caret has a line to sit on; Typora
+   wraps every list item in a paragraph, so list paragraphs get no margin; images keep Typora's own placement (centred when alone in a paragraph)
+   instead of display: block; task-list checkboxes keep Typora's absolute position in the list indent; the blockquote mark ignores the pointer so it
+   cannot swallow clicks at the start of the quote; a focused diagram shows its picture on the page colour, since mermaid draws for a light page.
+   Never use #write pre or #write img: they outrank Typora's own CodeMirror and image rules. */
+
+:root {
+  --border: var(--rule);
+  --kbd-bg: #fff;
+  /* The fence is dark on this light page; gutter and line numbers mix the fence text into it instead of using the light-page --muted and --border. */
+  --fence-bg: #2a2520;
+  /* The template's pre colour, which md2html shows for untokenised text instead of the monokai default. */
+  --fence-text: #f3ece0;
+  --fence-muted: color-mix(in srgb, var(--fence-text) 45%, var(--fence-bg));
+  --fence-rule: color-mix(in srgb, var(--fence-text) 20%, var(--fence-bg));
+  /* Typora uses this for code fences and inline code. */
+  --monospace: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+}
+
+html { font-size: 16px; }
+body {
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Width from _shell.css; the 30px side padding sits inside it under box-sizing: border-box */
+#write {
+  max-width: var(--write-max-width);
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-top: 4rem;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.75;
+  hyphens: auto;
+}
+
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+  font-family: var(--sans);
+  color: var(--strong);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 3rem 0 1rem;
+  hyphens: manual;
+}
+#write h1 {
+  font-size: 2.5rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+  text-align: center;
+  padding-bottom: calc(1.25rem + 2px);
+  background: linear-gradient(var(--accent), var(--accent)) center bottom / 4rem 2px no-repeat;
+}
+#write h2 {
+  font-size: 1.75rem;
+  padding-top: calc(0.6rem + 2px);
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) left top / 2rem 2px no-repeat;
+}
+#write h3 { font-size: 1.35rem; color: var(--accent); }
+#write h4 { font-size: 1.1rem; }
+#write h5 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+#write h6 { font-size: 0.9rem; color: var(--muted); }
+/* Typora's focus label ("h5" beside the heading) would inherit the uppercase and the spacing. */
+#write h5.md-focus::before { text-transform: none; letter-spacing: normal; }
+
+#write p { margin: 0 0 1.25rem; }
+/* Typora's [toc] list is a paragraph; keep the spacing _shell.css gives it inside its box. */
+#write .md-toc-content { margin: 1rem 0; }
+#write li > p { margin: 0; }
+
+#write a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+  transition: background 0.15s, color 0.15s;
+}
+#write a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+#write sup a, #write .md-toc a { border-bottom: none; }
+#write .md-toc a:hover { background: transparent; }
+
+#write strong { font-weight: 700; color: var(--strong); }
+#write em { font-style: italic; }
+#write del { color: var(--muted); }
+
+#write hr {
+  border: 0;
+  text-align: center;
+  margin: 3rem 0;
+  height: 1.5rem;
+  line-height: 1.5rem;
+}
+#write hr::before {
+  content: "\2756 \2003 \2756 \2003 \2756";
+  color: var(--accent-soft);
+  letter-spacing: 0.5em;
+}
+
+#write ul, #write ol { padding-left: 1.75rem; margin: 0 0 1.25rem; }
+#write li { margin: 0.35rem 0; }
+#write li > ul, #write li > ol { margin: 0.35rem 0; }
+#write ul li::marker { color: var(--accent-soft); }
+#write ol li::marker { color: var(--accent-soft); font-weight: 700; }
+.md-task-list-item > input { accent-color: var(--accent); }
+
+#write blockquote {
+  margin: 1.5rem 0;
+  padding: 0.5rem 1.5rem;
+  font-style: italic;
+  font-size: 1.05em;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  position: relative;
+}
+#write blockquote::before {
+  content: "\201C";
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  color: var(--accent-soft);
+  position: absolute;
+  left: -0.8rem;
+  top: -1rem;
+  line-height: 1;
+  opacity: 0.35;
+  pointer-events: none;
+}
+#write blockquote > :last-child { margin-bottom: 0; }
+
+#write :not(pre) > code {
+  background: var(--soft-bg);
+  color: var(--accent);
+  padding: 0.15em 0.45em;
+  border-radius: 3px;
+  font-size: 0.88em;
+  font-style: normal;
+}
+/* Shadow in the template's text colour, as in md2html */
+.md-fences {
+  background: var(--fence-bg);
+  padding: 1.1rem 1.25rem;
+  border-radius: 6px;
+  margin: 1.5rem 0;
+  line-height: 1.55;
+  font-size: 0.88em;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text) 12%, transparent);
+}
+.md-fences .CodeMirror-gutters { border-right-color: var(--fence-rule); }
+.md-fences .CodeMirror-linenumber { color: var(--fence-muted); }
+/* Diagram panels would otherwise inherit the light fence text onto the page colour. */
+.md-fences-advanced .md-diagram-panel { background: var(--page); color: var(--text); }
+/* Math and HTML block sources are CodeMirror editors of the same kind as the fences (frame.js, theme " inner"), so the monokai token colours reach
+   them; give them the dark fence too, or strings and braces vanish on the light edit panel. */
+.md-rawblock-input.md-rawblock-control {
+  background: var(--fence-bg);
+  color: var(--fence-text);
+  --select-text-bg-color: color-mix(in srgb, var(--fence-text) 25%, transparent);
+}
+.md-rawblock-input .CodeMirror div.CodeMirror-cursor { border-left-color: var(--fence-text); }
+
+#write figure { margin: 1.5rem 0; }
+#write table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+#write .md-table th, #write .md-table td { padding: 0.6rem 0.9rem; text-align: left; }
+#write .md-table th {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--strong);
+  border-bottom: 2px solid var(--accent);
+  text-transform: uppercase;
+  font-size: 0.82em;
+  letter-spacing: 0.06em;
+}
+#write .md-table td { border-bottom: 1px solid var(--rule); }
+#write .md-table tbody tr:nth-child(even) td { background: var(--row-alt); }
+/* The cell rules above outrank Typora's drag placeholder (base-control.css .typora-on-moving); restore it while a row or column is dragged. */
+#write .md-table .typora-on-moving, #write .md-table .typora-on-moving td, #write .md-table .typora-on-moving th {
+  color: transparent !important;
+  background-color: var(--drag-placeholder-color) !important;
+}
+
+.md-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+#write dl { margin: 1.25rem 0; }
+#write dt { font-family: var(--sans); font-weight: 700; margin-top: 0.75rem; color: var(--strong); }
+#write dd { margin: 0 0 0.5rem 1.5rem; color: var(--muted); }
+
+#write sup { font-size: 0.7em; }
+/* Typora has one block per footnote definition and no container, so the separator goes on the first one only. Link reference definitions
+   share the .footnotes class (frame.js), hence .md-def-footnote. */
+#write .md-def-footnote { font-size: 0.88em; color: var(--muted); opacity: 1; }
+#write :not(.md-def-footnote) + .md-def-footnote { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; }
+
+#write kbd {
+  background: var(--kbd-bg);
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: var(--strong);
+  font-family: var(--monospace);
+  box-shadow: none;
+}
