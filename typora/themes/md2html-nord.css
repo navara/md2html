@@ -222,9 +222,10 @@ body {
 #write dd { margin: 0 0 0.5rem 1.5rem; color: var(--muted); }
 
 #write sup { font-size: 0.75em; }
-/* Typora has one block per footnote definition and no container, so the rule goes on the first one only. */
-#write .footnotes { font-size: 0.9em; color: var(--muted); opacity: 1; }
-#write :not(.footnotes) + .footnotes { border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1rem; }
+/* Typora has one block per footnote definition and no container, so the separator goes on the first one only. Link reference definitions
+   share the .footnotes class (frame.js), hence .md-def-footnote. */
+#write .md-def-footnote { font-size: 0.9em; color: var(--muted); opacity: 1; }
+#write :not(.md-def-footnote) + .md-def-footnote { border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1rem; }
 
 #write kbd {
   background: var(--soft-bg);

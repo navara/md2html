@@ -248,8 +248,12 @@ def build_theme(name: str) -> str:
         layers.append(_src(parent, template))
         if _extra_rules(text):
             layers.append(_src(f"{template}.css", template))
+    elif template in _SHARED_PORT:
+        # The shared structure port uses the palette contract; <template>.css supplies it.
+        layers.append(_src(f"{template}.css", template))
+        layers.append(_src(_SHARED_PORT[template], template))
     else:
-        layers.append(_src(_SHARED_PORT.get(template, f"{template}.css"), template))
+        layers.append(_src(f"{template}.css", template))
     if dark_theme:
         layers.append(_shared("_dark.css"))
     layers.append(codemirror_css(style))

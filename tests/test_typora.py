@@ -133,7 +133,32 @@ _EXPECTED = {
     "dracula": True,
     "nord": True,
     "gruvbox-dark": True,
+    "midnight": True,
+    "minimal-light": False,
+    "minimal-dark": True,
+    "github-light": False,
+    "github-dark": True,
+    "polished": False,
 }
+
+
+def test_nothing_is_skipped(gen) -> None:
+    assert gen.build_all()[1] == {}
+
+
+# The palette names _shell.css and the structure ports rely on (see _shell.css).
+_CONTRACT = (
+    "--page", "--text", "--strong", "--muted", "--accent", "--accent-soft",
+    "--border", "--soft-bg", "--row-alt", "--fence-text",
+)
+
+
+def test_every_theme_defines_the_palette_contract(built) -> None:
+    for name, css in built.items():
+        stripped = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+        defined = set(re.findall(r"(--[\w-]+)\s*:", stripped))
+        missing = [v for v in _CONTRACT if v not in defined]
+        assert not missing, f"{name} lacks {missing}"
 
 
 def test_expected_themes_are_built(built) -> None:

@@ -1,0 +1,26 @@
+/*! @ported-from midnight.css 58b23566e979 */
+/* Typora port of the extra rules in templates/midnight.css: the neon glow accents that set midnight apart from a plain dark theme. Layered after
+   _basic.css, so each rule here overrides the _basic.css rule of the same specificity. The palette comes from the template's generated :root block.
+   Not ported: nothing; .header-anchor and nav.md2html-toc are already dropped in _basic.css.
+   Differences: the glow colours are the template's rgba values written as color-mix() of --accent and --accent-soft (same colour and alpha), so they
+   follow the palette; the fence glow skips diagram and math blocks (.md-fences-advanced), which show a picture rather than a code box. */
+
+#write h1, #write h2 { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 18%, transparent); }
+#write h3 { color: var(--accent); }
+
+/* md2html puts the shadow on both .highlight and its pre, which share one box, so it is drawn twice; the layers repeat to keep its strength. */
+.md-fences:not(.md-fences-advanced) {
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 1px color-mix(in srgb, var(--accent-soft) 18%, transparent),
+    0 0 28px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 1px color-mix(in srgb, var(--accent-soft) 18%, transparent);
+}
+
+/* Typora renders callouts as div.md-alert, so this leaves their coloured borders alone. */
+#write blockquote {
+  border-left-color: var(--accent);
+  box-shadow: -1px 0 12px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+#write a:hover { color: var(--accent-soft); text-shadow: 0 0 8px color-mix(in srgb, var(--accent-soft) 40%, transparent); }
+
+/* Typora gives hr no styling of its own; this replaces the flat --border line from _basic.css, keeping its 1px height and margins. */
+#write hr { background: linear-gradient(90deg, transparent, var(--accent), transparent); height: 1px; }

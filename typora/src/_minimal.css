@@ -1,0 +1,137 @@
+/*! @ported-from minimal-light.css 3d9dec2eea42 */
+/*! @ported-from minimal-dark.css d1335457f94f */
+/* Typora port of templates/minimal-light.css and minimal-dark.css, shared by both themes. The two templates differ only in colours; minimal-light.css
+   and minimal-dark.css in typora/src/ hold those as variables and come first. Selectors follow _basic.css: main.md2html becomes #write, pre and
+   .highlight become .md-fences, tables sit in figure.md-table-fig, images in span.md-image.
+   Not ported: .header-anchor and nav.md2html-toc (no Typora counterpart; [toc] is styled in _shell.css); .footnotes ol (Typora has one block per
+   footnote definition and no list).
+   Differences: the column is a share of the window instead of md2html's fixed 1470px, with 30px side padding instead of 1.5rem, and the template's
+   3rem top margin becomes top padding with no bottom margin; nested paragraphs keep base.css's margins, which collapse to the same spacing; Typora
+   wraps every list item in a paragraph and does not mark loose lists, so all lists get tight spacing; images keep Typora's own placement (centred when
+   alone in a paragraph) instead of display: block with auto margins; task-list checkboxes keep Typora's absolute position in the list indent instead
+   of the template's negative margin; kbd loses Typora's key-cap look, because the template gives it only the monospace font; [toc] entries are not
+   underlined until hovered, like the links in the template's own table of contents. Callouts are div.md-alert in Typora, so the blockquote rule
+   does not reach them.
+   Never use #write pre or #write img: they outrank Typora's own CodeMirror and image rules. */
+
+html { font-size: 16px; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Width from _shell.css; the 30px side padding sits inside it under box-sizing: border-box */
+#write {
+  max-width: var(--write-max-width);
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-top: 3rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+  margin: 2.25rem 0 0.75rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--strong);
+}
+#write h1 { font-size: 1.875rem; margin-top: 0; }
+#write h2 { font-size: 1.5rem; }
+#write h3 { font-size: 1.25rem; }
+#write h4 { font-size: 1.05rem; }
+#write h5, #write h6 { font-size: 1rem; color: var(--muted); }
+
+#write > p { margin: 0 0 1rem; }
+
+#write a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--link-line);
+}
+#write a:hover { text-decoration-color: var(--link-line-hover); text-decoration-thickness: 2px; }
+/* #write a outranks base.css .md-toc-item a; [toc] entries stay plain until hovered, as the template's own table of contents. */
+#write .md-toc-item a { text-decoration: none; }
+#write .md-toc-item a:hover { text-decoration: underline; }
+
+#write strong { font-weight: 600; color: var(--bold-text); }
+#write em { font-style: italic; }
+#write del { color: var(--del-text); }
+
+#write hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+#write ul, #write ol { padding-left: 1.5rem; margin: 0 0 1rem; }
+#write li { margin: 0.25rem 0; }
+#write li > ul, #write li > ol { margin: 0.25rem 0; }
+#write li > p { margin: 0; }
+.md-task-list-item > input { accent-color: var(--task-accent); }
+
+#write blockquote {
+  margin: 1rem 0;
+  padding: 0 0 0 1rem;
+  border-left: 2px solid var(--quote-border);
+  color: var(--muted);
+  font-style: italic;
+}
+#write blockquote > :last-child { margin-bottom: 0; }
+
+#write :not(pre) > code, #write kbd, #write samp { font-size: 0.92em; }
+#write :not(pre) > code {
+  background: var(--code-chip-bg);
+  color: var(--code-chip-text);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+.md-fences {
+  background: var(--soft-bg);
+  padding: 0.9rem 1rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+#write figure { margin: 1rem 0; }
+#write table { border-collapse: collapse; width: 100%; }
+#write .md-table th, #write .md-table td {
+  padding: 0.4rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+#write .md-table th { font-weight: 600; color: var(--strong); }
+/* The cell rules above outrank Typora's drag placeholder (base-control.css .typora-on-moving); restore it while a row or column is dragged. */
+#write .md-table .typora-on-moving, #write .md-table .typora-on-moving td, #write .md-table .typora-on-moving th {
+  color: transparent !important;
+  background-color: var(--drag-placeholder-color) !important;
+}
+
+.md-image img { max-width: 100%; height: auto; }
+
+#write dl { margin: 1rem 0; }
+#write dt { font-weight: 600; margin-top: 0.5rem; color: var(--strong); }
+#write dd { margin: 0 0 0.5rem 1.5rem; }
+
+#write sup { font-size: 0.75em; }
+/* Typora has one block per footnote definition and no container, so the separator goes on the first one only. Link reference definitions
+   share the .footnotes class (frame.js), hence .md-def-footnote. */
+#write .md-def-footnote { font-size: 0.9em; color: var(--muted); opacity: 1; }
+#write :not(.md-def-footnote) + .md-def-footnote { border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1rem; }
+
+/* base.css draws kbd as a white key cap; the template only changes its font. */
+#write kbd {
+  font-family: var(--monospace);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  vertical-align: baseline;
+}
