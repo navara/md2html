@@ -239,6 +239,17 @@ def test_cli_installs_and_prunes_only_its_own_themes(gen, cli, tmp_path, built) 
     assert gen.main(["--install", str(cli)]) == 0
 
 
+def test_release_families_cover_every_theme(gen) -> None:
+    # typora/release.py packs the themes into one zip per family; a new or renamed theme
+    # must be added to its family table, or the release would refuse the checkout.
+    path = ROOT / "typora" / "release.py"
+    spec = importlib.util.spec_from_file_location("typora_release", path)
+    release = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(release)
+    members = [t for themes in release.FAMILIES.values() for t in themes]
+    assert sorted(members) == sorted(gen.themes())
+
+
 def test_dracula_deletions_are_readable(gen) -> None:
     from md2html.highlight import get_pygments_css
 
