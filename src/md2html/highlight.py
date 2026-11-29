@@ -25,6 +25,12 @@ _TEMPLATE_PYGMENTS: dict[str, str | tuple[str, str]] = {
     "nord": "nord",
     "gruvbox-dark": "gruvbox-dark",
     "midnight": "fruity",
+    "sepia": "xcode",
+    "rose": "github-dark",
+    "forest-light": "xcode",
+    "forest-dark": "github-dark",
+    "ocean-light": "xcode",
+    "ocean-dark": "github-dark",
 }
 
 # Token colours a Pygments style ships that are unreadable on its own background.

@@ -1,14 +1,14 @@
 # md2html
 
-Convert Markdown files to **self-contained HTML** — no external CSS, no external JS, optionally no external images. Ten built-in themes, Pygments syntax
+Convert Markdown files to **self-contained HTML** — no external CSS, no external JS, optionally no external images. Sixteen built-in themes, Pygments syntax
 highlighting, and a watch mode for live preview.
 
 ## Features
 
 - **CommonMark + GFM** — tables, task lists, strikethrough, autolinks
 - **Plus**: footnotes, definition lists, heading anchors with slug ids
-- **Ten themes**: `minimal-light`, `minimal-dark`, `github` (auto light/dark via `prefers-color-scheme`), `polished`, `solarized-light`, `solarized-dark`,
-  `dracula`, `nord`, `gruvbox-dark`, `midnight`
+- **Sixteen themes**: `minimal-light`, `minimal-dark`, `github` (auto light/dark via `prefers-color-scheme`), `polished`, `solarized-light`,
+  `solarized-dark`, `dracula`, `nord`, `gruvbox-dark`, `midnight`, `sepia`, `rose`, `forest-light`, `forest-dark`, `ocean-light`, `ocean-dark`
 - **Syntax highlighting** via Pygments (all 500+ supported languages)
 - **Self-contained output**: all CSS inlined; pass `--inline-images` to embed local images as base64 data URIs too (only files with a recognised image
   extension are embedded, so a stray `<img src="../secrets.env">` cannot smuggle itself into the output)
@@ -120,6 +120,12 @@ python -m md2html doc.md -t github
 | `nord`            | Nord — frosty blues on cool slate                          | `nord`            |
 | `gruvbox-dark`    | Warm yellow + brown on dark, retro Gruvbox look            | `gruvbox-dark`    |
 | `midnight`        | Deep navy with cyan/magenta neon glow on headings and code | `fruity`          |
+| `sepia`           | Warm brown on parchment, for long reading                  | `xcode`           |
+| `rose`            | Soft pink on dark plum                                     | `github-dark`     |
+| `forest-light`    | Deep green on pale green                                   | `xcode`           |
+| `forest-dark`     | Pale green on a dusky mid-dark green                       | `github-dark`     |
+| `ocean-light`     | Navy on pale blue                                          | `xcode`           |
+| `ocean-dark`      | Pale blue on a dusky mid-dark blue                         | `github-dark`     |
 
 Most templates share a common stylesheet (`_basic.css`) and customize only the palette via CSS variables — adding a new theme is one file with ~10 lines.
 Templates with unique typography (`minimal-*`, `github`, `polished`) stand on their own.

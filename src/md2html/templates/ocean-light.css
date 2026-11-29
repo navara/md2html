@@ -1,0 +1,13 @@
+/*! @extends _basic.css */
+html { background: #f2f7fa; }
+main.md2html {
+  --text: #14303e;
+  --strong: #0e222b;
+  --muted: #466070;
+  --accent: #1e6faa;
+  --accent-soft: #1d9e75;
+  --border: #cad3d8;
+  --soft-bg: #e4eef4;
+  --row-alt: #ebf2f7;
+  --code-chip-bg: rgba(138, 162, 179, 0.2);
+}

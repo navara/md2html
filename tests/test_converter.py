@@ -119,12 +119,13 @@ def test_version_matches_the_package_metadata() -> None:
     assert __version__ == version("md2html")
 
 
-def test_all_ten_templates_registered() -> None:
+def test_all_sixteen_templates_registered() -> None:
     expected = {
         "minimal-light", "minimal-dark",
         "github", "polished",
         "solarized-light", "solarized-dark", "dracula", "nord",
         "gruvbox-dark", "midnight",
+        "sepia", "rose", "forest-light", "forest-dark", "ocean-light", "ocean-dark",
     }
     assert set(TEMPLATES) == expected
 
@@ -139,7 +140,11 @@ def test_default_width_is_uniform(kitchen_sink_md: str, template: str) -> None:
 
 @pytest.mark.parametrize(
     "template",
-    ["solarized-light", "solarized-dark", "dracula", "nord", "gruvbox-dark", "midnight"],
+    [
+        "solarized-light", "solarized-dark", "dracula", "nord", "gruvbox-dark",
+        "midnight", "sepia", "rose", "forest-light", "forest-dark", "ocean-light",
+        "ocean-dark",
+    ],
 )
 def test_new_palette_templates_use_basic_shell(
     kitchen_sink_md: str, template: str
