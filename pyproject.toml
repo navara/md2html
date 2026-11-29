@@ -38,7 +38,7 @@ Homepage = "https://github.com/navara/md2html"
 dev = [
     "pytest>=9.2.0",
     "build>=1.6.1",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
 ]
 # Only the release workflow installs this, to freeze the CLI into one executable.
 release = [
