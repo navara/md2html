@@ -81,6 +81,7 @@ def test_inverted_token_keeps_its_box_colour(gen) -> None:
     css = gen.codemirror_css("gruvbox-dark")
     negative = next(line for line in css.splitlines() if ".cm-negative" in line)
     assert "#282828" not in negative
+    assert "#fb4934" in negative.lower()
 
 
 @pytest.fixture(scope="module")
@@ -115,6 +116,11 @@ def test_hand_ports_match_their_templates(gen) -> None:
         headers = _PORTED_FROM_RE.findall(path.read_text(encoding="utf-8"))
         if path.name not in ("_shell.css", "_dark.css"):
             assert headers, f"typora/src/{path.name} has no @ported-from header"
+            # A port must name its own template(s), or a change to them goes unnoticed.
+            shared = {"_minimal.css": {"minimal-light.css", "minimal-dark.css"}}
+            own = shared.get(path.name, {path.name})
+            ported = {t for t, _ in headers}
+            assert own <= ported, f"typora/src/{path.name} must port {sorted(own)}"
         for template, digest in headers:
             actual = hashlib.sha256(_load_resource(template).encode("utf-8")).hexdigest()
             assert actual[:12] == digest, (
@@ -156,7 +162,9 @@ _CONTRACT = (
 def test_every_theme_defines_the_palette_contract(built) -> None:
     for name, css in built.items():
         stripped = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
-        defined = set(re.findall(r"(--[\w-]+)\s*:", stripped))
+        # Only top-level :root blocks count: _shell.css reads the contract there.
+        roots = re.findall(r"(?m)^:root\s*\{([^{}]*)\}", stripped)
+        defined = set(re.findall(r"(--[\w-]+)\s*:", "".join(roots)))
         missing = [v for v in _CONTRACT if v not in defined]
         assert not missing, f"{name} lacks {missing}"
 
@@ -194,3 +202,38 @@ def test_generated_css_hygiene(built) -> None:
         assert used <= defined, f"{name} uses undefined {sorted(used - defined)}"
         assert "\u2014" not in css and "\u2013" not in css, name
         assert all(len(line) <= 160 for line in css.splitlines()), name
+
+
+def test_missing_port_is_reported_not_raised_as_file_error(gen) -> None:
+    with pytest.raises(gen.MissingPort):
+        gen._src("no-such-port.css", "no-such-template")
+
+
+@pytest.fixture
+def cli(gen, tmp_path, monkeypatch):
+    out = tmp_path / "themes"
+    out.mkdir()
+    monkeypatch.setattr(gen, "OUT", out)
+    return out
+
+
+def test_cli_removes_stale_output(gen, cli, built) -> None:
+    (cli / "md2html-gone.css").write_text("x", encoding="utf-8")
+    assert gen.main([]) == 0
+    assert {p.name for p in cli.glob("*.css")} == set(built)
+
+
+def test_cli_refuses_a_missing_install_folder(gen, cli, tmp_path) -> None:
+    assert gen.main(["--install", str(tmp_path / "missing")]) == 2
+    assert not list(cli.glob("*.css"))
+
+
+def test_cli_installs_and_prunes_only_its_own_themes(gen, cli, tmp_path, built) -> None:
+    target = tmp_path / "typora"
+    target.mkdir()
+    (target / "md2html-gone.css").write_text("x", encoding="utf-8")
+    (target / "night.css").write_text("x", encoding="utf-8")
+    assert gen.main(["--install", str(target)]) == 0
+    assert {p.name for p in target.glob("*.css")} == set(built) | {"night.css"}
+    # Installing into the output folder itself must not copy a file onto itself.
+    assert gen.main(["--install", str(cli)]) == 0

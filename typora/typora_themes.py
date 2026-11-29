@@ -216,7 +216,7 @@ def _extra_rules(template_css: str) -> str:
 
 
 def _src(name: str, template: str) -> str:
-    """A per-template port; a missing one skips the theme until it is written."""
+    """A per-template port; a missing one skips the theme (main() then exits with 1)."""
     path = SRC / name
     if not path.is_file():
         raise MissingPort(f"template {template}.css needs typora/src/{name}")
@@ -309,11 +309,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"skipped {name}: {reason}")
     print(f"{len(built)} written, {len(skipped)} skipped")
 
-    if args.install:
+    if args.install and args.install.resolve() != OUT.resolve():
         for file_name in built:
             shutil.copy2(OUT / file_name, args.install / file_name)
+        # The prefix is ours, so a renamed or dropped theme can be removed safely.
+        installed = {p.name for p in args.install.glob(f"{PREFIX}*.css")}
+        for stale in sorted(installed - built.keys()):
+            (args.install / stale).unlink()
+            print(f"removed {args.install / stale}")
         print(f"{len(built)} installed into {args.install}; restart Typora to see them")
-    return 0
+    return 1 if skipped else 0
 
 
 if __name__ == "__main__":

@@ -30,9 +30,10 @@
   --side-bar-bg-color: var(--soft-bg);
   --control-text-color: var(--text);
   --control-text-hover-color: var(--strong);
-  --item-hover-bg-color: var(--row-alt);
+  /* Translucent text colour, so hover and active rows show on the page, the sidebar and the menus alike (--row-alt is too close to them). */
+  --item-hover-bg-color: color-mix(in srgb, var(--text) 10%, transparent);
   --item-hover-text-color: var(--strong);
-  --active-file-bg-color: var(--row-alt);
+  --active-file-bg-color: color-mix(in srgb, var(--text) 14%, transparent);
   --active-file-text-color: var(--strong);
   --active-file-border-color: var(--accent);
   --primary-color: var(--accent);
@@ -68,6 +69,9 @@
 /* Unfocused diagrams show their picture, not a code box. */
 .md-fences-advanced:not(.md-focus) { box-shadow: none; border-radius: 0; }
 
+/* PDF and print: the paper margins already frame the text, so the column takes the full printable width. */
+@media print { :root { --write-max-width: 100%; } }
+
 /* Front matter */
 #write pre.md-meta-block {
   background: var(--soft-bg);
@@ -86,9 +90,13 @@
   margin: 0 0 2rem;
   font-size: 0.95em;
 }
-.md-toc-content { margin: 1rem 0; }
+/* Outranks a port's #write p; the focus rule keeps base-control.css's 1px compensation for its dashed border. */
+#write .md-toc-content { margin: 1rem 0; }
+#write .md-toc:focus .md-toc-content { margin: calc(1rem - 1px) -1px; }
 .md-toc-item, .md-toc-content:empty:before { color: var(--accent); }
 
+/* base.css makes the == markers black, unreadable on a dark page. */
+mark .md-meta { color: var(--md-char-color); }
 mark {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
   color: inherit;
@@ -105,7 +113,7 @@ sup.md-footnote {
 .md-inline-math script, .md-image > .md-meta, .md-comment { color: var(--muted); }
 .md-comment { opacity: 1; }
 
-/* Source mode (Ctrl+/) uses the palette, not the Pygments style. */
+/* Source mode (Ctrl+/) uses the palette, not the Pygments style, except on fence lines: those carry cm-s-inner and get the token colours. */
 #typora-source .CodeMirror-lines { max-width: var(--write-max-width); }
 .cm-s-typora-default .cm-header, .cm-s-typora-default .cm-property, .cm-s-typora-default .cm-link { color: var(--accent); }
 .cm-s-typora-default .cm-code, .cm-s-typora-default .cm-comment, .cm-s-typora-default .cm-string { color: var(--strong); }
@@ -245,6 +253,8 @@ body {
 
 /* Native checkboxes, inputs and selects in their dark style */
 :root { color-scheme: dark; }
+/* Label of the table resize grid on the accent colour; white is too faint on the bright dark-theme accents. */
+:root { --primary-btn-text-color: var(--page); }
 
 html, body, button, input, select, textarea, div.code-tooltip-content { color: var(--text); }
 div.code-tooltip, .md-hover-tip .md-arrow:after, .md-table-resize-popover, #ty-tooltip { background: var(--soft-bg); color: var(--text); }
@@ -252,14 +262,14 @@ div.code-tooltip, .md-hover-tip .md-arrow:after, .md-table-resize-popover, #ty-t
 /* Window chrome and footer */
 #top-titlebar, #top-titlebar * { color: var(--text); }
 .typora-sourceview-on #toggle-sourceview-btn, #footer-word-count:hover, .ty-show-word-count #footer-word-count, #toggle-sourceview-btn:hover {
-  background: var(--row-alt);
+  background: var(--item-hover-bg-color);
   color: var(--strong);
 }
 footer.ty-footer { border-color: var(--border); }
 .btn, .btn .btn-default { background: transparent; color: var(--text); }
 .btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active, .open > .dropdown-toggle.btn-default {
   color: var(--strong);
-  background-color: var(--row-alt);
+  background-color: var(--item-hover-bg-color);
   border-color: var(--border);
 }
 .btn-primary { color: #fff; }
@@ -282,6 +292,7 @@ footer.ty-footer { border-color: var(--border); }
 .modal-header, .modal-footer { border-color: var(--border); }
 #md-searchpanel input { color: var(--text); }
 .md-search-hit, .md-search-hit * { color: var(--strong); }
+.md-search-select, .md-search-select * { color: var(--search-select-text-color); }
 
 /* File menu (megamenu) */
 .megamenu-content, .megamenu-opened header, .megamenu-menu-section { background: var(--page); }
@@ -292,14 +303,14 @@ footer.ty-footer { border-color: var(--border); }
 
 /* Sidebar */
 .sidebar-bottom-btn, .sidebar-bottom-btn:last-child { background: var(--soft-bg); color: var(--text); }
-.sidebar-bottom-btn:hover { background: var(--row-alt); }
+.sidebar-bottom-btn:hover { background: var(--item-hover-bg-color); }
 .sidebar-bottom-btn:not(:last-child) { border-bottom-color: var(--border); }
 #file-info-content { color: var(--text); }
-#file-info-file-path .file-info-field-value:hover { background-color: var(--row-alt); color: var(--strong); }
+#file-info-file-path .file-info-field-value:hover { background-color: var(--item-hover-bg-color); color: var(--strong); }
 
 /* Preferences */
 .ty-preferences .btn-default { background: transparent; }
-.ty-preferences .btn-default:hover { background: var(--row-alt); }
+.ty-preferences .btn-default:hover { background: var(--item-hover-bg-color); }
 .ty-preferences select { border: 1px solid var(--border); background: var(--soft-bg); color: var(--text); }
 .ty-preferences .nav-group-item.active, .export-item.active, .export-items-list-control, .export-detail { background: var(--item-hover-bg-color); }
 .ty-preferences input[type="search"] { border-color: var(--border); background: var(--soft-bg); color: var(--text); }

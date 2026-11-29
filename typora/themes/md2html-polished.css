@@ -31,9 +31,10 @@
   --side-bar-bg-color: var(--soft-bg);
   --control-text-color: var(--text);
   --control-text-hover-color: var(--strong);
-  --item-hover-bg-color: var(--row-alt);
+  /* Translucent text colour, so hover and active rows show on the page, the sidebar and the menus alike (--row-alt is too close to them). */
+  --item-hover-bg-color: color-mix(in srgb, var(--text) 10%, transparent);
   --item-hover-text-color: var(--strong);
-  --active-file-bg-color: var(--row-alt);
+  --active-file-bg-color: color-mix(in srgb, var(--text) 14%, transparent);
   --active-file-text-color: var(--strong);
   --active-file-border-color: var(--accent);
   --primary-color: var(--accent);
@@ -69,6 +70,9 @@
 /* Unfocused diagrams show their picture, not a code box. */
 .md-fences-advanced:not(.md-focus) { box-shadow: none; border-radius: 0; }
 
+/* PDF and print: the paper margins already frame the text, so the column takes the full printable width. */
+@media print { :root { --write-max-width: 100%; } }
+
 /* Front matter */
 #write pre.md-meta-block {
   background: var(--soft-bg);
@@ -87,9 +91,13 @@
   margin: 0 0 2rem;
   font-size: 0.95em;
 }
-.md-toc-content { margin: 1rem 0; }
+/* Outranks a port's #write p; the focus rule keeps base-control.css's 1px compensation for its dashed border. */
+#write .md-toc-content { margin: 1rem 0; }
+#write .md-toc:focus .md-toc-content { margin: calc(1rem - 1px) -1px; }
 .md-toc-item, .md-toc-content:empty:before { color: var(--accent); }
 
+/* base.css makes the == markers black, unreadable on a dark page. */
+mark .md-meta { color: var(--md-char-color); }
 mark {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
   color: inherit;
@@ -106,7 +114,7 @@ sup.md-footnote {
 .md-inline-math script, .md-image > .md-meta, .md-comment { color: var(--muted); }
 .md-comment { opacity: 1; }
 
-/* Source mode (Ctrl+/) uses the palette, not the Pygments style. */
+/* Source mode (Ctrl+/) uses the palette, not the Pygments style, except on fence lines: those carry cm-s-inner and get the token colours. */
 #typora-source .CodeMirror-lines { max-width: var(--write-max-width); }
 .cm-s-typora-default .cm-header, .cm-s-typora-default .cm-property, .cm-s-typora-default .cm-link { color: var(--accent); }
 .cm-s-typora-default .cm-code, .cm-s-typora-default .cm-comment, .cm-s-typora-default .cm-string { color: var(--strong); }
@@ -191,8 +199,6 @@ body {
 #write h5.md-focus::before { text-transform: none; letter-spacing: normal; }
 
 #write p { margin: 0 0 1.25rem; }
-/* Typora's [toc] list is a paragraph; keep the spacing _shell.css gives it inside its box. */
-#write .md-toc-content { margin: 1rem 0; }
 #write li > p { margin: 0; }
 
 #write a {
@@ -272,6 +278,9 @@ body {
 }
 .md-fences .CodeMirror-gutters { border-right-color: var(--fence-rule); }
 .md-fences .CodeMirror-linenumber { color: var(--fence-muted); }
+/* In source mode every fence line carries cm-s-inner (Typora's gfm mode), so the monokai token colours land on the light page; band those lines
+   with the dark fence. */
+.cm-s-typora-default .cm-s-inner { background: var(--fence-bg); color: var(--fence-text); }
 /* Diagram panels would otherwise inherit the light fence text onto the page colour. */
 .md-fences-advanced .md-diagram-panel { background: var(--page); color: var(--text); }
 /* Math and HTML block sources are CodeMirror editors of the same kind as the fences (frame.js, theme " inner"), so the monokai token colours reach

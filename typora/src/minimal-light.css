@@ -1,9 +1,9 @@
 /*! @ported-from minimal-light.css 3d9dec2eea42 */
 /* Palette for the minimal-light theme, taken from the literals in templates/minimal-light.css. The structure is in _minimal.css, which follows this
    file; the generated block supplies --page and --fence-text.
-   Minimal has no accent colour: links take the text colour. _shell.css still needs --accent for selection, mark, [toc] items, search hits, primary
-   buttons and source-mode headers, so it is the template's mid grey (#555, the blockquote and h5/h6 colour): white text on it and dark text on its
-   35% tint both stay readable, and it keeps the theme monochrome. --row-alt only serves interface hovers here; the tables have no stripes. */
+   Minimal has no accent colour: links take the text colour. _shell.css still needs --accent for selection, mark, [toc] items, search hits, the table
+   resize grid and source-mode headers, so it is the template's mid grey (#555, the blockquote and h5/h6 colour): white text on it and dark text on
+   its 35% tint both stay readable, and it keeps the theme monochrome. --row-alt only serves the source-mode active line; the tables have no stripes. */
 :root {
   --text: #1a1a1a;
   --strong: #1a1a1a;

@@ -4,6 +4,8 @@
 
 /* Native checkboxes, inputs and selects in their dark style */
 :root { color-scheme: dark; }
+/* Label of the table resize grid on the accent colour; white is too faint on the bright dark-theme accents. */
+:root { --primary-btn-text-color: var(--page); }
 
 html, body, button, input, select, textarea, div.code-tooltip-content { color: var(--text); }
 div.code-tooltip, .md-hover-tip .md-arrow:after, .md-table-resize-popover, #ty-tooltip { background: var(--soft-bg); color: var(--text); }
@@ -11,14 +13,14 @@ div.code-tooltip, .md-hover-tip .md-arrow:after, .md-table-resize-popover, #ty-t
 /* Window chrome and footer */
 #top-titlebar, #top-titlebar * { color: var(--text); }
 .typora-sourceview-on #toggle-sourceview-btn, #footer-word-count:hover, .ty-show-word-count #footer-word-count, #toggle-sourceview-btn:hover {
-  background: var(--row-alt);
+  background: var(--item-hover-bg-color);
   color: var(--strong);
 }
 footer.ty-footer { border-color: var(--border); }
 .btn, .btn .btn-default { background: transparent; color: var(--text); }
 .btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active, .open > .dropdown-toggle.btn-default {
   color: var(--strong);
-  background-color: var(--row-alt);
+  background-color: var(--item-hover-bg-color);
   border-color: var(--border);
 }
 .btn-primary { color: #fff; }
@@ -41,6 +43,7 @@ footer.ty-footer { border-color: var(--border); }
 .modal-header, .modal-footer { border-color: var(--border); }
 #md-searchpanel input { color: var(--text); }
 .md-search-hit, .md-search-hit * { color: var(--strong); }
+.md-search-select, .md-search-select * { color: var(--search-select-text-color); }
 
 /* File menu (megamenu) */
 .megamenu-content, .megamenu-opened header, .megamenu-menu-section { background: var(--page); }
@@ -51,14 +54,14 @@ footer.ty-footer { border-color: var(--border); }
 
 /* Sidebar */
 .sidebar-bottom-btn, .sidebar-bottom-btn:last-child { background: var(--soft-bg); color: var(--text); }
-.sidebar-bottom-btn:hover { background: var(--row-alt); }
+.sidebar-bottom-btn:hover { background: var(--item-hover-bg-color); }
 .sidebar-bottom-btn:not(:last-child) { border-bottom-color: var(--border); }
 #file-info-content { color: var(--text); }
-#file-info-file-path .file-info-field-value:hover { background-color: var(--row-alt); color: var(--strong); }
+#file-info-file-path .file-info-field-value:hover { background-color: var(--item-hover-bg-color); color: var(--strong); }
 
 /* Preferences */
 .ty-preferences .btn-default { background: transparent; }
-.ty-preferences .btn-default:hover { background: var(--row-alt); }
+.ty-preferences .btn-default:hover { background: var(--item-hover-bg-color); }
 .ty-preferences select { border: 1px solid var(--border); background: var(--soft-bg); color: var(--text); }
 .ty-preferences .nav-group-item.active, .export-item.active, .export-items-list-control, .export-detail { background: var(--item-hover-bg-color); }
 .ty-preferences input[type="search"] { border-color: var(--border); background: var(--soft-bg); color: var(--text); }
