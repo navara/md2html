@@ -5,7 +5,7 @@ Run from the repository root, after typora_themes.py --install DIR:
     uv run python typora/release.py DIR
 
 Writes one flat zip per family to DIR/dist/ (the css files at the zip root, as Typora
-reads them, plus the licence) and checks the gallery post drafts in DIR/gallery/.
+reads them) and checks the gallery post drafts in DIR/gallery/.
 Exits 1 on any problem, 2 if DIR is not a folder.
 """
 
@@ -17,7 +17,6 @@ import zipfile
 from pathlib import Path
 
 PREFIX = "md2html-"
-LICENSE_NAME = "md2html-LICENSE.txt"
 REPO_URL = "https://github.com/navara/typora-md2html-themes"
 DOWNLOAD = f"{REPO_URL}/releases/latest/download/"
 
@@ -48,8 +47,6 @@ def problems(root: Path) -> list[str]:
     expected = {f"{PREFIX}{t}.css" for t in members}
     out += [f"{name} is not in FAMILIES" for name in sorted(on_disk - expected)]
     out += [f"{name} is missing (run --install)" for name in sorted(expected - on_disk)]
-    if not (root / "LICENSE").is_file():
-        out.append("LICENSE is missing")
 
     post_dir = root / "gallery" / "_posts" / "theme"
     owned = tuple(f"-{PREFIX}{family}.md" for family in FAMILIES)
@@ -89,23 +86,21 @@ def build(root: Path, dist: Path) -> list[Path]:
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zf:
             for theme in themes:
                 zf.write(root / f"{PREFIX}{theme}.css", arcname=f"{PREFIX}{theme}.css")
-            # MIT wants the notice with every copy; Typora lists only css as themes.
-            zf.write(root / "LICENSE", arcname=LICENSE_NAME)
         zips.append(path)
     return zips
 
 
 def verify(root: Path, zips: list[Path]) -> list[str]:
-    """Each zip is flat, holds its family and the licence, and matches the checkout."""
+    """Each zip is flat, holds exactly its family and matches the checkout."""
     out = []
     for path, themes in zip(zips, FAMILIES.values(), strict=True):
         with zipfile.ZipFile(path) as zf:
             names = zf.namelist()
-            want = [f"{PREFIX}{t}.css" for t in themes] + [LICENSE_NAME]
+            want = [f"{PREFIX}{t}.css" for t in themes]
             if names != want:
                 out.append(f"{path.name}: holds {names}, expected {want}")
                 continue
-            for name in want[:-1]:
+            for name in want:
                 if zf.read(name) != (root / name).read_bytes():
                     out.append(f"{path.name}: {name} differs from the checkout")
     return out
