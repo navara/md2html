@@ -3,8 +3,8 @@
    file; the generated block supplies --page and --fence-text.
    Minimal has no accent colour: links take the text colour. _shell.css still needs --accent for selection, mark, [toc] items, search hits and
    source-mode headers, so it is the template's link underline grey #888: 5.2:1 on the page and 4.8:1 on --soft-bg for the [toc] text read most
-   often, page-coloured search-hit text on it at 5.2:1, and the theme stays monochrome. White text on primary buttons (_dark.css) only reaches 3.5:1,
-   accepted because those buttons are rare and large. --row-alt only serves interface hovers here; the tables have no stripes. */
+   often, page-coloured search-hit text on it at 5.2:1, and the theme stays monochrome. --row-alt only serves the source-mode
+   active line; the tables have no stripes. */
 :root {
   --text: #e8e8e8;
   --strong: #f5f5f5;
