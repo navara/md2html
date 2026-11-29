@@ -10,7 +10,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import TextLexer, get_lexer_by_name
 from pygments.style import Style
 from pygments.styles import get_style_by_name
-from pygments.token import Generic
+from pygments.token import Error, Generic
 from pygments.util import ClassNotFound
 
 # template name → Pygments style (str) or (light, dark) tuple for media-query swap
@@ -28,15 +28,22 @@ _TEMPLATE_PYGMENTS: dict[str, str | tuple[str, str]] = {
     "sepia": "xcode",
     "rose": "github-dark",
     "forest-light": "xcode",
-    "forest-dark": "github-dark",
+    "forest-dark": "native",
     "ocean-light": "xcode",
-    "ocean-dark": "github-dark",
+    "ocean-dark": "native",
 }
 
 # Token colours a Pygments style ships that are unreadable on its own background.
 _STYLE_FIXES = {
     # Deleted diff lines are #8b080b on #282a36 (1.45:1); #ff5555 is Dracula's own red.
     "dracula": {Generic.Deleted: "#ff5555"},
+    # On the dusk fences (#2e4434, #2c4152) native's error, deleted and inserted colours
+    # are 1.4:1 and 3:1; these reach 4.6:1 and more.
+    "native": {
+        Error: "#ff8a8a",
+        Generic.Deleted: "#ff8a8a",
+        Generic.Inserted: "#8fd46a",
+    },
 }
 
 

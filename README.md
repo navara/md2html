@@ -123,9 +123,9 @@ python -m md2html doc.md -t github
 | `sepia`           | Warm brown on parchment, for long reading                  | `xcode`           |
 | `rose`            | Soft pink on dark plum                                     | `github-dark`     |
 | `forest-light`    | Deep green on pale green                                   | `xcode`           |
-| `forest-dark`     | Pale green on a dusky mid-dark green                       | `github-dark`     |
+| `forest-dark`     | Pale green on a dusky mid-dark green                       | `native`          |
 | `ocean-light`     | Navy on pale blue                                          | `xcode`           |
-| `ocean-dark`      | Pale blue on a dusky mid-dark blue                         | `github-dark`     |
+| `ocean-dark`      | Pale blue on a dusky mid-dark blue                         | `native`          |
 
 Most templates share a common stylesheet (`_basic.css`) and customize only the palette via CSS variables — adding a new theme is one file with ~10 lines.
 Templates with unique typography (`minimal-*`, `github`, `polished`) stand on their own.

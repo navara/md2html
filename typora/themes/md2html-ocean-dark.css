@@ -12,7 +12,7 @@
   --soft-bg: #2c4152;
   --row-alt: #32485a;
   --code-chip-bg: rgba(122, 150, 169, 0.3);
-  --fence-text: #e6edf3;
+  --fence-text: #d0d0d0;
   --mermaid-theme: dark;
 }
 
@@ -121,7 +121,7 @@ sup.md-footnote {
 .CodeMirror.cm-s-typora-default div.CodeMirror-cursor { border-left: 3px solid var(--accent); }
 .cm-s-typora-default .CodeMirror-activeline-background { background: var(--row-alt); }
 
-/*! @ported-from _basic.css e6980e48dbe8 */
+/*! @ported-from _basic.css 1c48402490ea */
 /* Typora port of templates/_basic.css, shared by every palette theme that extends it. Selectors map md2html's markup onto Typora's editor DOM:
    main.md2html becomes #write, pre and .highlight become .md-fences, tables sit in figure.md-table-fig, images in span.md-image.
    Not ported: .header-anchor and nav.md2html-toc (no Typora counterpart; [toc] is styled in _shell.css).
@@ -336,29 +336,29 @@ footer.ty-footer { border-color: var(--border); }
 .md-alert-text-warning { color: #d29922; }
 .md-alert-text-caution { color: #f85149; }
 
-/* Code tokens from the Pygments style "github-dark" */
-.cm-s-inner .cm-keyword, .cm-s-inner.cm-keyword { color: #ff7b72; }
-.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: #79c0ff; }
-.cm-s-inner .cm-number, .cm-s-inner.cm-number { color: #a5d6ff; }
-.cm-s-inner .cm-def, .cm-s-inner.cm-def { color: #d2a8ff; font-weight: bold; }
-.cm-s-inner .cm-variable, .cm-s-inner.cm-variable { color: #e6edf3; }
-.cm-s-inner .cm-variable-2, .cm-s-inner.cm-variable-2 { color: #79c0ff; }
-.cm-s-inner .cm-variable-3, .cm-s-inner.cm-variable-3, .cm-s-inner .cm-type, .cm-s-inner.cm-type { color: #ff7b72; }
-.cm-s-inner .cm-property, .cm-s-inner.cm-property { color: #e6edf3; }
-.cm-s-inner .cm-operator, .cm-s-inner.cm-operator { color: #ff7b72; font-weight: bold; }
-.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: #8b949e; font-style: italic; }
-.cm-s-inner .cm-string, .cm-s-inner.cm-string { color: #a5d6ff; }
-.cm-s-inner .cm-string-2, .cm-s-inner.cm-string-2 { color: #79c0ff; }
-.cm-s-inner .cm-meta, .cm-s-inner.cm-meta { color: #8b949e; font-weight: bold; font-style: italic; }
-.cm-s-inner .cm-qualifier, .cm-s-inner.cm-qualifier { color: #d2a8ff; font-weight: bold; }
-.cm-s-inner .cm-builtin, .cm-s-inner.cm-builtin { color: #e6edf3; }
-.cm-s-inner .cm-bracket, .cm-s-inner.cm-bracket { color: #e6edf3; }
-.cm-s-inner .cm-tag, .cm-s-inner.cm-tag { color: #7ee787; }
-.cm-s-inner .cm-attribute, .cm-s-inner.cm-attribute { color: #e6edf3; }
-.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: #79c0ff; font-weight: bold; }
-.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: #a5d6ff; }
-.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: #8b949e; font-style: italic; }
-.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: #7ee787; }
-.cm-s-inner .cm-error, .cm-s-inner.cm-error { color: #f85149; }
-.cm-s-inner .cm-positive, .cm-s-inner.cm-positive { color: #56d364; }
-.cm-s-inner .cm-negative, .cm-s-inner.cm-negative { color: #ffa198; }
+/* Code tokens from the Pygments style "native" */
+.cm-s-inner .cm-keyword, .cm-s-inner.cm-keyword { color: #6ebf26; font-weight: bold; }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: #6ebf26; font-weight: bold; }
+.cm-s-inner .cm-number, .cm-s-inner.cm-number { color: #51b2fd; }
+.cm-s-inner .cm-def, .cm-s-inner.cm-def { color: #71adff; }
+.cm-s-inner .cm-variable, .cm-s-inner.cm-variable { color: #d0d0d0; }
+.cm-s-inner .cm-variable-2, .cm-s-inner.cm-variable-2 { color: #40ffff; }
+.cm-s-inner .cm-variable-3, .cm-s-inner.cm-variable-3, .cm-s-inner .cm-type, .cm-s-inner.cm-type { color: #6ebf26; font-weight: bold; }
+.cm-s-inner .cm-property, .cm-s-inner.cm-property { color: #bbbbbb; }
+.cm-s-inner .cm-operator, .cm-s-inner.cm-operator { color: #d0d0d0; }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: #ababab; font-style: italic; }
+.cm-s-inner .cm-string, .cm-s-inner.cm-string { color: #ed9d13; }
+.cm-s-inner .cm-string-2, .cm-s-inner.cm-string-2 { color: #ed9d13; }
+.cm-s-inner .cm-meta, .cm-s-inner.cm-meta { color: #ff3a3a; font-weight: bold; }
+.cm-s-inner .cm-qualifier, .cm-s-inner.cm-qualifier { color: #ffa500; }
+.cm-s-inner .cm-builtin, .cm-s-inner.cm-builtin { color: #2fbccd; }
+.cm-s-inner .cm-bracket, .cm-s-inner.cm-bracket { color: #d0d0d0; }
+.cm-s-inner .cm-tag, .cm-s-inner.cm-tag { color: #6ebf26; font-weight: bold; }
+.cm-s-inner .cm-attribute, .cm-s-inner.cm-attribute { color: #bbbbbb; }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: #ffffff; font-weight: bold; }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: #ed9d13; }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: #ababab; font-style: italic; }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: #6ebf26; font-weight: bold; }
+.cm-s-inner .cm-error, .cm-s-inner.cm-error { color: #ff8a8a; }
+.cm-s-inner .cm-positive, .cm-s-inner.cm-positive { color: #8fd46a; }
+.cm-s-inner .cm-negative, .cm-s-inner.cm-negative { color: #ff8a8a; }

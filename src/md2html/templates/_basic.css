@@ -89,7 +89,7 @@ main.md2html pre {
   margin: 1rem 0;
   line-height: 1.5;
 }
-main.md2html .highlight { margin: 1rem 0; }
+main.md2html .highlight { margin: 1rem 0; border-radius: 6px; }
 main.md2html .highlight pre { margin: 0; }
 
 main.md2html table {
