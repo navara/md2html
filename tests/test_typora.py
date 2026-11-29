@@ -237,3 +237,15 @@ def test_cli_installs_and_prunes_only_its_own_themes(gen, cli, tmp_path, built) 
     assert {p.name for p in target.glob("*.css")} == set(built) | {"night.css"}
     # Installing into the output folder itself must not copy a file onto itself.
     assert gen.main(["--install", str(cli)]) == 0
+
+
+def test_dracula_deletions_are_readable(gen) -> None:
+    from md2html.highlight import get_pygments_css
+
+    # Pygments' dracula draws deleted lines #8b080b, 1.45:1 on its background.
+    for template in ("dracula", "basic-dark"):
+        gd = next(r for r in get_pygments_css(template).splitlines() if " .gd " in r)
+        assert "#F55" in gd, gd
+    css = gen.codemirror_css("dracula").splitlines()
+    negative = next(line for line in css if ".cm-negative" in line)
+    assert "#ff5555" in negative.lower()

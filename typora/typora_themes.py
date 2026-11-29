@@ -19,7 +19,6 @@ import shutil
 import sys
 from pathlib import Path
 
-from pygments.styles import get_style_by_name
 from pygments.token import (
     Comment,
     Error,
@@ -34,7 +33,7 @@ from pygments.token import (
 )
 
 from md2html.converter import _EXTENDS_RE, _EXTENDS_SCAN_LINES, TEMPLATES, _load_resource
-from md2html.highlight import _TEMPLATE_PYGMENTS
+from md2html.highlight import _TEMPLATE_PYGMENTS, get_style
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
@@ -174,7 +173,7 @@ def is_dark(colour: str) -> bool:
 def fence_text(style_name: str) -> str:
     """Default text colour in a fence: the style's own text colour (what md2html puts on
     .highlight), else the page text."""
-    colour = get_style_by_name(style_name).style_for_token(Text)["color"]
+    colour = get_style(style_name).style_for_token(Text)["color"]
     return f"#{colour}" if colour else "var(--text)"
 
 
@@ -186,7 +185,7 @@ def codemirror_css(style_name: str) -> str:
     backgrounds are dropped, except where the style inverts a token (text in the
     style background on a coloured box): then the box colour becomes the text.
     """
-    style = get_style_by_name(style_name)
+    style = get_style(style_name)
     background = style.background_color.lstrip("#").lower()
     rules = [f'/* Code tokens from the Pygments style "{style_name}" */']
     for classes, tokens in _CM_MAP.items():

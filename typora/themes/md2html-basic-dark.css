@@ -361,4 +361,4 @@ footer.ty-footer { border-color: var(--border); }
 .cm-s-inner .cm-link, .cm-s-inner.cm-link { color: #ff79c6; }
 .cm-s-inner .cm-error, .cm-s-inner.cm-error { color: #f8f8f2; }
 .cm-s-inner .cm-positive, .cm-s-inner.cm-positive { color: #f8f8f2; font-weight: bold; }
-.cm-s-inner .cm-negative, .cm-s-inner.cm-negative { color: #8b080b; }
+.cm-s-inner .cm-negative, .cm-s-inner.cm-negative { color: #ff5555; }
