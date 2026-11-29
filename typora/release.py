@@ -23,7 +23,6 @@ DOWNLOAD = f"{REPO_URL}/releases/latest/download/"
 
 # Family -> themes (md2html-<theme>.css). One release zip and one gallery post each.
 FAMILIES: dict[str, list[str]] = {
-    "basic": ["basic-light", "basic-dark"],
     "solarized": ["solarized-light", "solarized-dark"],
     "minimal": ["minimal-light", "minimal-dark"],
     "github": ["github-light", "github-dark"],

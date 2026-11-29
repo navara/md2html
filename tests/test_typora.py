@@ -37,17 +37,17 @@ def test_github_template_yields_two_palettes(gen) -> None:
 def test_palette_template_has_no_dark_block(gen) -> None:
     from md2html.converter import _load_resource
 
-    light, dark = gen.extract(_load_resource("basic-dark.css"))
+    light, dark = gen.extract(_load_resource("nord.css"))
     assert dark is None
-    assert light["--page"] == "#0d1117"
-    assert light["--code-chip-bg"] == "rgba(110, 118, 129, 0.4)"
+    assert light["--page"] == "#2e3440"
+    assert light["--code-chip-bg"] == "rgba(76, 86, 106, 0.6)"
 
 
 def test_theme_names(gen) -> None:
     names = set(gen.themes())
-    assert {"github-light", "github-dark", "basic-dark", "polished"} <= names
+    assert {"github-light", "github-dark", "nord", "polished"} <= names
     assert "github" not in names
-    assert len(names) == 13
+    assert len(names) == 11
 
 
 @pytest.mark.parametrize(
@@ -132,8 +132,6 @@ def test_hand_ports_match_their_templates(gen) -> None:
 # Theme -> dark page? Pinned by hand: a theme that silently stops building (a missing
 # layer, a template change) fails here instead of vanishing from typora/themes/.
 _EXPECTED = {
-    "basic-light": False,
-    "basic-dark": True,
     "solarized-light": False,
     "solarized-dark": True,
     "dracula": True,
@@ -254,9 +252,8 @@ def test_dracula_deletions_are_readable(gen) -> None:
     from md2html.highlight import get_pygments_css
 
     # Pygments' dracula draws deleted lines #8b080b, 1.45:1 on its background.
-    for template in ("dracula", "basic-dark"):
-        gd = next(r for r in get_pygments_css(template).splitlines() if " .gd " in r)
-        assert "#F55" in gd, gd
+    gd = next(r for r in get_pygments_css("dracula").splitlines() if " .gd " in r)
+    assert "#F55" in gd, gd
     css = gen.codemirror_css("dracula").splitlines()
     negative = next(line for line in css if ".cm-negative" in line)
     assert "#ff5555" in negative.lower()

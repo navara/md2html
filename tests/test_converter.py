@@ -91,7 +91,7 @@ def test_uppercase_scheme_image_not_inlined() -> None:
 
 
 def test_tables_and_tasklists(kitchen_sink_md: str) -> None:
-    html = convert(kitchen_sink_md, template="basic-light")
+    html = convert(kitchen_sink_md, template="github")
     assert "<table>" in html
     assert "task-list-item" in html
     assert 'type="checkbox"' in html
@@ -119,9 +119,9 @@ def test_version_matches_the_package_metadata() -> None:
     assert __version__ == version("md2html")
 
 
-def test_all_twelve_templates_registered() -> None:
+def test_all_ten_templates_registered() -> None:
     expected = {
-        "minimal-light", "minimal-dark", "basic-light", "basic-dark",
+        "minimal-light", "minimal-dark",
         "github", "polished",
         "solarized-light", "solarized-dark", "dracula", "nord",
         "gruvbox-dark", "midnight",

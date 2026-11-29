@@ -23,8 +23,6 @@ from .toc import build_toc_from_tokens, extract_title_from_tokens
 TEMPLATES = (
     "minimal-light",
     "minimal-dark",
-    "basic-light",
-    "basic-dark",
     "github",
     "polished",
     "solarized-light",

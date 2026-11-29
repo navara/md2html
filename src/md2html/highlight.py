@@ -17,8 +17,6 @@ from pygments.util import ClassNotFound
 _TEMPLATE_PYGMENTS: dict[str, str | tuple[str, str]] = {
     "minimal-light": "default",
     "minimal-dark": "monokai",
-    "basic-light": "friendly",
-    "basic-dark": "dracula",
     "github": ("default", "github-dark"),
     "polished": "monokai",
     "solarized-light": "solarized-light",

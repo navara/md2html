@@ -1,14 +1,14 @@
 # md2html
 
-Convert Markdown files to **self-contained HTML** — no external CSS, no external JS, optionally no external images. Twelve built-in themes, Pygments syntax
+Convert Markdown files to **self-contained HTML** — no external CSS, no external JS, optionally no external images. Ten built-in themes, Pygments syntax
 highlighting, and a watch mode for live preview.
 
 ## Features
 
 - **CommonMark + GFM** — tables, task lists, strikethrough, autolinks
 - **Plus**: footnotes, definition lists, heading anchors with slug ids
-- **Twelve themes**: `minimal-light`, `minimal-dark`, `basic-light`, `basic-dark`, `github` (auto light/dark via `prefers-color-scheme`), `polished`,
-  `solarized-light`, `solarized-dark`, `dracula`, `nord`, `gruvbox-dark`, `midnight`
+- **Ten themes**: `minimal-light`, `minimal-dark`, `github` (auto light/dark via `prefers-color-scheme`), `polished`, `solarized-light`, `solarized-dark`,
+  `dracula`, `nord`, `gruvbox-dark`, `midnight`
 - **Syntax highlighting** via Pygments (all 500+ supported languages)
 - **Self-contained output**: all CSS inlined; pass `--inline-images` to embed local images as base64 data URIs too (only files with a recognised image
   extension are embedded, so a stray `<img src="../secrets.env">` cannot smuggle itself into the output)
@@ -112,8 +112,6 @@ python -m md2html doc.md -t github
 | ----------------- | ---------------------------------------------------------- | ----------------- |
 | `minimal-light`   | White, system sans, almost no chrome                       | `default`         |
 | `minimal-dark`    | Near-black counterpart                                     | `monokai`         |
-| `basic-light`     | White with accent color, bordered tables and code          | `friendly`        |
-| `basic-dark`      | GitHub-ish dark counterpart                                | `dracula`         |
 | `github`          | Faithful GH-README look, auto adapts to system theme       | github light/dark |
 | `polished`        | Warm cream paper, serif body, sans headings, accents       | `monokai`         |
 | `solarized-light` | The classic Solarized cream palette                        | `solarized-light` |
