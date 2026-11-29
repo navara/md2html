@@ -169,8 +169,6 @@ syntax highlighting but still inside the same styled container.
 | -------------- | ----------- | ------------------------- | ----: |
 | `minimal-light`| white       | reading-focused docs      |   ★★★ |
 | `minimal-dark` | near-black  | nighttime / OLED screens  |  ★★★★ |
-| `basic-light`  | white       | structured documentation  |   ★★★ |
-| `basic-dark`   | dark slate  | docs with lots of code    |  ★★★★ |
 | `github`       | adapts      | README-style content      | ★★★★★ |
 | `polished`     | warm cream  | long-form essays, reports |  ★★★★ |
 
