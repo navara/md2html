@@ -1,4 +1,4 @@
-/*! @ported-from _basic.css e6980e48dbe8 */
+/*! @ported-from _basic.css 1c48402490ea */
 /* Typora port of templates/_basic.css, shared by every palette theme that extends it. Selectors map md2html's markup onto Typora's editor DOM:
    main.md2html becomes #write, pre and .highlight become .md-fences, tables sit in figure.md-table-fig, images in span.md-image.
    Not ported: .header-anchor and nav.md2html-toc (no Typora counterpart; [toc] is styled in _shell.css).
