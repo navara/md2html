@@ -47,7 +47,7 @@ def test_theme_names(gen) -> None:
     names = set(gen.themes())
     assert {"github-light", "github-dark", "nord", "polished"} <= names
     assert "github" not in names
-    assert len(names) == 11
+    assert len(names) == 17
 
 
 @pytest.mark.parametrize(
@@ -143,6 +143,12 @@ _EXPECTED = {
     "github-light": False,
     "github-dark": True,
     "polished": False,
+    "sepia": False,
+    "rose": True,
+    "forest-light": False,
+    "forest-dark": True,
+    "ocean-light": False,
+    "ocean-dark": True,
 }
 
 

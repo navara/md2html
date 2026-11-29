@@ -31,6 +31,12 @@ TEMPLATES = (
     "nord",
     "gruvbox-dark",
     "midnight",
+    "sepia",
+    "rose",
+    "forest-light",
+    "forest-dark",
+    "ocean-light",
+    "ocean-dark",
 )
 DEFAULT_TEMPLATE = "github"
 

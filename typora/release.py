@@ -31,6 +31,10 @@ FAMILIES: dict[str, list[str]] = {
     "gruvbox-dark": ["gruvbox-dark"],
     "midnight": ["midnight"],
     "polished": ["polished"],
+    "sepia": ["sepia"],
+    "rose": ["rose"],
+    "forest": ["forest-light", "forest-dark"],
+    "ocean": ["ocean-light", "ocean-dark"],
 }
 
 
