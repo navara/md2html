@@ -8,6 +8,9 @@ from html import escape
 from pygments import highlight as _pygments_highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import TextLexer, get_lexer_by_name
+from pygments.style import Style
+from pygments.styles import get_style_by_name
+from pygments.token import Generic
 from pygments.util import ClassNotFound
 
 # template name → Pygments style (str) or (light, dark) tuple for media-query swap
@@ -25,6 +28,22 @@ _TEMPLATE_PYGMENTS: dict[str, str | tuple[str, str]] = {
     "gruvbox-dark": "gruvbox-dark",
     "midnight": "fruity",
 }
+
+# Token colours a Pygments style ships that are unreadable on its own background.
+_STYLE_FIXES = {
+    # Deleted diff lines are #8b080b on #282a36 (1.45:1); #ff5555 is Dracula's own red.
+    "dracula": {Generic.Deleted: "#ff5555"},
+}
+
+
+@cache
+def get_style(name: str) -> type[Style]:
+    """A Pygments style by name, with the fixes from ``_STYLE_FIXES`` applied."""
+    base = get_style_by_name(name)
+    fixes = _STYLE_FIXES.get(name)
+    if not fixes:
+        return base
+    return type(base.__name__, (base,), {"styles": {**base.styles, **fixes}})
 
 
 _FORMATTER = HtmlFormatter(cssclass="highlight", nowrap=False)
@@ -86,7 +105,7 @@ def _style_defs(style: str) -> str:
     own ``pre`` line-height and we never render line numbers, so those are
     left out.
     """
-    fmt = HtmlFormatter(style=style)
+    fmt = HtmlFormatter(style=get_style(style))
     scope = "main.md2html .highlight"
     return "\n".join(
         fmt.get_background_style_defs(scope) + fmt.get_token_style_defs(scope)
