@@ -21,7 +21,7 @@ classifiers = [
 ]
 dependencies = [
     "markdown-it-py[linkify]>=4.3.0",
-    "mdit-py-plugins>=0.7.0",
+    "mdit-py-plugins>=0.8.0",
     "Pygments>=2.21.0",
     # watchdog 7 dropped Python 3.10; take the newest each interpreter can run.
     "watchdog>=6.0.0; python_version < '3.11'",
@@ -38,7 +38,7 @@ Homepage = "https://github.com/navara/md2html"
 dev = [
     "pytest>=9.2.0",
     "build>=1.6.1",
-    "ruff>=0.17.6",
+    "ruff>=0.17.7",
 ]
 # Only the release workflow installs this, to freeze the CLI into one executable.
 release = [
