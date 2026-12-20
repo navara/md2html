@@ -20,7 +20,7 @@ classifiers = [
     "Topic :: Text Processing :: Markup :: HTML",
 ]
 dependencies = [
-    "markdown-it-py[linkify]>=4.3.0",
+    "markdown-it-py[linkify]>=4.4.0",
     "mdit-py-plugins>=0.7.0",
     "Pygments>=2.21.0",
     # watchdog 7 dropped Python 3.10; take the newest each interpreter can run.
