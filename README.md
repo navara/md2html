@@ -49,7 +49,7 @@ Or with `pipx` to get an isolated CLI:
 pipx install .
 ```
 
-Requires Python 3.10+. Dependencies: `markdown-it-py[linkify]`, `mdit-py-plugins`, `Pygments`, `watchdog`. Each release also carries the wheel and sdist.
+Requires Python 3.11+. Dependencies: `markdown-it-py[linkify]`, `mdit-py-plugins`, `Pygments`, `watchdog`. Each release also carries the wheel and sdist.
 
 ## Usage
 
@@ -209,7 +209,7 @@ py -m venv .venv
 
 Tests live in `tests/test_converter.py` and exercise every template against the `tests/fixtures/kitchen-sink.md` document.
 
-CI runs the lint and the tests on Linux and Windows against Python 3.10 and 3.13. The two platforms are not redundant: `Path.glob` is case-sensitive on one and
+CI runs the lint and the tests on Linux and Windows against Python 3.11 and 3.13. The two platforms are not redundant: `Path.glob` is case-sensitive on one and
 not the other, which this project has already been bitten by. `ruff format` is deliberately not part of the checks, so existing hand-tuned layout stays as
 written.
 
