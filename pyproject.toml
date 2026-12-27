@@ -7,7 +7,7 @@ name = "md2html"
 version = "1.3.0"
 description = "Convert Markdown to self-contained HTML with themes and syntax highlighting"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "md2html" }]
 keywords = ["markdown", "html", "converter", "cli", "static-site"]
@@ -23,9 +23,7 @@ dependencies = [
     "markdown-it-py[linkify]>=4.4.0",
     "mdit-py-plugins>=0.8.0",
     "Pygments>=2.21.0",
-    # watchdog 7 dropped Python 3.10; take the newest each interpreter can run.
-    "watchdog>=6.0.0; python_version < '3.11'",
-    "watchdog>=7.1.0; python_version >= '3.11'",
+    "watchdog>=7.1.0",
 ]
 
 [project.scripts]
@@ -53,7 +51,7 @@ md2html = ["templates/*.html", "templates/*.css"]
 
 [tool.ruff]
 line-length = 90
-target-version = "py310"
+target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -62,7 +60,7 @@ select = [
     "W",
     "F",    # pyflakes
     "I",    # import order
-    "UP",   # constructs superseded by the 3.10 floor
+    "UP",   # constructs superseded by the 3.11 floor
     "B",    # bugbear
     "SIM",  # simplifications
     "BLE",  # blind except: the CLI has one, deliberately, with a noqa
@@ -70,6 +68,5 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Tests reach into private helpers on purpose, and import them locally so a
-# broken import fails one test rather than collection.
+# Tests reach into private helpers on purpose, and import them locally so a broken import fails one test rather than collection.
 "tests/*" = ["PLC0415"]
